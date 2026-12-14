@@ -673,6 +673,7 @@ h1, h2, h3, h4 {
   font: inherit;
   color: inherit;
   text-align: left;
+  word-break: keep-all;
   cursor: pointer;
 }
 .title-button:hover { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
@@ -1239,6 +1240,9 @@ dialog.sample-dialog .sheet-inner { max-height: min(94vh, 1000px); }
   .mail-actions .btn { flex: 1 1 100%; }
   .book-grid { grid-template-columns: 1fr 1fr; }
   .sheet-inner { padding: 1.15rem; }
+  /* 좁은 화면에서는 표지의 '미리보기' 딱지가 브랜드 글자와 겹쳐서 감춥니다 */
+  .cover-badge { display: none; }
+  .cover-title { font-size: .88rem; max-width: 8.2rem; }
 }
 
 /* ---------- 접근성·인쇄 ---------- */

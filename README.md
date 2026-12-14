@@ -6,7 +6,7 @@
 
 HTML·CSS·자바스크립트만으로 돌아가서 GitHub Pages, Netlify, Cloudflare Pages 어디에나 **무료로**, **HTTPS 주소로** 올릴 수 있습니다.
 
-- **도서 안내**: 분류(전체·교리문답·청교도 고전·교재·출간 예정)와 검색, 책마다 판형(EPUB 또는 PDF)과 상태(출간 예정·번역 중), 책 소개·목차·무료 미리보기
+- **도서 안내**: 분류(전체·교리문답·청교도 고전·출간 예정)와 검색, 책마다 판형(EPUB 또는 PDF)과 상태(출간 예정·번역 중), 책 소개·목차·무료 미리보기
 - **신간 소식 · 공지**
 - **문의**: `reformingforb@gmail.com` — 메일 쓰기, 주소 복사, 저작권·인용 안내
 - 추적 도구·쿠키·광고·외부 글꼴·외부 스크립트: **하나도 없음**
@@ -90,7 +90,7 @@ site: {
   originalTitle: "The Shorter Catechism",
   year: "1647",
   originalLang: "영어",
-  category: "catechism",                 // catechism(교리문답) / puritan(청교도 고전) / workbook(교재)
+  category: "catechism",                 // catechism(교리문답) / puritan(청교도 고전)
   status: "upcoming",                    // upcoming(출간 예정) / editing(교정·편집 중) / translating(번역 중)
   formats: ["EPUB"],                     // 책마다 "EPUB" 또는 "PDF" 하나만 (둘 다 넣지 않습니다)
   pages: "약 320쪽",
@@ -133,12 +133,12 @@ notices: [
 브라우저가 예전 파일을 기억하므로, 파일을 고친 뒤에는 `index.html` 과 `404.html` 안의 `?v=` 날짜를 올려 주세요.
 
 ```html
-<link rel="stylesheet" href="./css/style.css?v=20261214d">
-<script src="./js/catalog-data.js?v=20261214d"></script>
-<script src="./js/app.js?v=20261214d"></script>
+<link rel="stylesheet" href="./css/style.css?v=20261214e">
+<script src="./js/catalog-data.js?v=20261214e"></script>
+<script src="./js/app.js?v=20261214e"></script>
 ```
 
-숫자나 글자를 바꾸기만 하면 됩니다. (예: `20261214d` → `20261215a`)
+숫자나 글자를 바꾸기만 하면 됩니다. (예: `20261214e` → `20261215a`)
 
 ---
 
