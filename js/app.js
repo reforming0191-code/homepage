@@ -423,6 +423,18 @@
     var dlg = document.getElementById(dialogId);
     if (!dlg) return;
 
+    /* 창은 한 번에 하나만 띄웁니다.
+       미리보기 안의 [책 소개 보기] 처럼 다른 창 위에서 연 경우, 앞의 창을
+       그대로 두면 새 창이 그 뒤에 깔려 아무 일도 일어나지 않은 것처럼 보입니다.
+       (닫은 뒤 돌아갈 자리는 처음 연 버튼으로 이어 둡니다.) */
+    var fromInsideSheet = !!(opener && opener.closest && opener.closest("dialog"));
+    var keepFocus = fromInsideSheet ? returnFocus : opener;
+    var openSheets = document.querySelectorAll("dialog.sheet[open]");
+    for (var s = 0; s < openSheets.length; s++) {
+      if (openSheets[s] !== dlg) closeSheet(openSheets[s]);
+    }
+    returnFocus = keepFocus || document.activeElement;
+
     if (node) {
       var host = dlg.querySelector(".sheet-inner");
       if (host) {
@@ -435,9 +447,6 @@
         slot.appendChild(node);
       }
     }
-
-    var fromInsideSheet = !!(opener && opener.closest && opener.closest("dialog"));
-    if (!fromInsideSheet) returnFocus = opener || document.activeElement;
 
     if (!dlg.open) {
       if (typeof dlg.showModal === "function") {

@@ -133,9 +133,9 @@ notices: [
 브라우저가 예전 파일을 기억하므로, 파일을 고친 뒤에는 `index.html` 과 `404.html` 안의 `?v=` 날짜를 올려 주세요.
 
 ```html
-<link rel="stylesheet" href="./css/style.css?v=20261215b">
-<script src="./js/catalog-data.js?v=20261215b"></script>
-<script src="./js/app.js?v=20261215b"></script>
+<link rel="stylesheet" href="./css/style.css?v=20261215c">
+<script src="./js/catalog-data.js?v=20261215c"></script>
+<script src="./js/app.js?v=20261215c"></script>
 ```
 
 숫자나 글자를 바꾸기만 하면 됩니다. (예: `20261214f` → `20261215a`)
