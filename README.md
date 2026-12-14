@@ -26,6 +26,9 @@ js/vendor/
   supabase-2.120.0.js     Supabase 공식 JS (직접 넣어 둔 파일, 버전 고정)
 supabase_schema.sql       ★ Supabase 표·RLS 정책 (SQL Editor 에 붙여 실행)
 assets/favicon.svg        탭에 보이는 작은 아이콘
+assets/logo-black.png     ★ 공식 로고(검정) — 밝은 배경. 헤더에 쓰입니다
+assets/logo-white.png     ★ 공식 로고(흰색) — 어두운 배경. 푸터에 쓰입니다
+assets/logo-gray.png      공식 로고(회색) — 보조용(지금은 쓰지 않음)
 README.md                 이 파일
 ```
 
