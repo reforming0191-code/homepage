@@ -1,6 +1,6 @@
 # Reforming 출판사 홈페이지
 
-영어 판본을 현대어 한국어로 옮긴 개혁주의 교리문답과 청교도 고전을 **소개하는** 정적 웹사이트입니다.
+영어 판본을 현대 한국어로 옮긴 개혁주의 교리문답과 청교도 고전을 **소개하는** 정적 웹사이트입니다.
 출판사 소개, 도서 안내(카탈로그·무료 미리보기), 신간 소식, 문의만 담습니다.
 **가격·결제·회원가입·파일 배포 기능은 없습니다.** 책은 출간되면 주요 서점을 통해 만나보시게 됩니다.
 
@@ -133,9 +133,9 @@ notices: [
 브라우저가 예전 파일을 기억하므로, 파일을 고친 뒤에는 `index.html` 과 `404.html` 안의 `?v=` 날짜를 올려 주세요.
 
 ```html
-<link rel="stylesheet" href="./css/style.css?v=20261214f">
-<script src="./js/catalog-data.js?v=20261214f"></script>
-<script src="./js/app.js?v=20261214f"></script>
+<link rel="stylesheet" href="./css/style.css?v=20261215a">
+<script src="./js/catalog-data.js?v=20261215a"></script>
+<script src="./js/app.js?v=20261215a"></script>
 ```
 
 숫자나 글자를 바꾸기만 하면 됩니다. (예: `20261214f` → `20261215a`)
