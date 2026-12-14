@@ -151,7 +151,7 @@ p:last-child { margin-bottom: 0; }
 /* 공식 로고 — 원본 853×144 PNG를 높이만 지정해 선명하게 */
 .brand-logo {
   display: block;
-  height: 28px;
+  height: 22px;
   width: auto;
   max-width: 100%;
 }
@@ -1031,6 +1031,8 @@ h1, h2, h3, h4 {
   align-items: start;
 }
 .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+/* 푸터 화이트 로고도 헤더와 같은 높이로 */
+.footer-brand .brand-logo, .footer-logo { height: 22px; width: auto; }
 .footer-name {
   font-family: var(--serif);
   font-size: 1.1rem;
@@ -1521,7 +1523,8 @@ dialog.drawer .sheet-close {
   .nav-toggle { display: flex; order: 3; }
   .auth-area { order: 2; }
   .header-inner { gap: .8rem; }
-  .brand-logo { height: 24px; }
+  .brand-logo { height: 18px; max-width: 150px; }
+  .footer-brand .brand-logo, .footer-logo { height: 20px; }
   .auth-area { gap: .55rem; }
   .auth-cta { padding: .45rem .8rem; }
   .site-nav {
