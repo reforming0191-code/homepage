@@ -299,6 +299,7 @@ python3 -m http.server 8000
 | 화면이 하얗게만 나옴 | F12 → Console. `catalog-data.js` 문법 오류일 가능성 |
 | GitHub Pages 주소가 404 | Settings → Pages 의 Branch(`main` / `/ (root)`), `index.html` 위치 |
 | 수정했는데 그대로 | Ctrl+Shift+R 새로고침. 배포 반영에 1~2분 |
+| 고친 화면이 예전 모습으로 계속 보임 | `index.html` 아래쪽 `./css/style.css?v=20261214b`, `./js/…js?v=20261214b` 의 날짜를 `20261215` 처럼 한 단계 올리면 브라우저가 새 파일을 받습니다 |
 
 ---
 
