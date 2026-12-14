@@ -3,16 +3,17 @@
    ------------------------------------------------------------
    이 파일만 고치면 홈페이지 내용이 바뀝니다. (HTML·CSS는 건드리지 않으세요)
 
-   1) 아래 site      : 출판사 이름, 이메일, 사업자 정보
-   2) 아래 viewer    : 전용 뷰어 버전·내려받기 주소·변경 내역
-   3) 아래 books     : 책 목록 (판형·소개·목차·미리보기·구매 링크)
+   1) 아래 site      : 출판사 이름, 이메일, 상단 안내 띠
+   2) 아래 filters   : 분류 버튼
+   3) 아래 books     : 책 목록 (판형·소개·목차·미리보기)
    4) 아래 notices   : 신간 소식·공지
 
    * 번역 방향: 영어로 된 판본을 현대어 한국어로 옮깁니다.
      원어 사본만 옮긴다는 식의 표현이나, 모든 판본을 문장마다 나란히 대조한다는 약속은 쓰지 않습니다.
-   * 판매를 시작하려면 책마다 status 를 "on-sale" 로 바꾸고
-     buyUrl 에 판매 페이지 주소(스마트스토어·Gumroad·Littly 등)를 넣으세요.
-     그러면 카드와 상세 화면에 "전자책 구매하기" 버튼이 나타납니다.
+   * 이 홈페이지는 출판사 소개와 도서 안내, 문의만 담습니다.
+     책을 파는 곳이 아니라 소식을 알리는 곳이므로 가격·결제 관련 항목은 넣지 않습니다.
+     서점에 책이 올라가면 book.stores 에 주소를 넣으세요. 비워 두면
+     "출간되면 주요 서점을 통해 만나보실 수 있습니다" 안내가 나옵니다.
    * 아래 값 중 [ ] 로 표시된 곳은 실제 정보로 바꿔 주세요.
    ============================================================ */
 
@@ -25,49 +26,23 @@ window.SITE_DATA = {
     philosophy: "저작권이 만료된 개혁주의 교리문답과 청교도 고전을, 영어 판본에서 오늘의 한국어로 옮깁니다.",
     statusNote: "설립 준비 중 — 첫 책의 출간을 준비하고 있습니다.",
     email: "reformingforb@gmail.com",
-    bizOwner: "[대표자명]",
-    bizOwnerLabel: "상호",
-    bizOwnerLabel2: "대표",
-    bizRegNo: "[사업자등록번호(미정)]",
-    bizMailNo: "[통신판매업신고번호(미정)]",
-    bizAddr: "[사업장 주소(미정)]",        // 집 주소는 절대 넣지 마세요.
-    demoBanner: true,                     // 실제로 공개할 때는 false 로 바꾸면 위쪽 안내 띠가 사라집니다.
-    currency: "원"
+    demoBanner: true                      // 위쪽 안내 띠를 감추려면 false 로 바꾸세요.
   },
 
-  /* ---------- 2. 전용 뷰어 (홈페이지에서 바로 내려받기) ----------
-     뷰어를 새로 만들면 downloads/ 의 파일을 바꾸고
-     아래 version·updatedAt·changelog 만 고치면 홈페이지에 바로 반영됩니다. */
-  viewer: {
-    version: "v1.0.0",
-    updatedAt: "2026-12-14",
-    pcUrl: "./downloads/ReformingViewer_PC.zip",
-    apkUrl: "./downloads/ReformingViewer.apk",
-    pcSize: "약 10.6MB",
-    apkSize: "약 10.6MB",
-    changelog: "v1.0.0 (2026-12-14) — 첫 배포. EPUB 2.0·3.0, PDF, TXT/MD 열람, 내장 나눔글꼴 8종, 글꼴 추가, 목차·찾기·책갈피·형광펜·메모, 읽어주기(TTS), 전용 암호책(.rfbook) 지원."
-  },
-
-  /* ---------- 3. 구매 정책 문구 (확정되면 채워 주세요) ---------- */
-  policies: {
-    viewerAccess: "구입한 책은 전용 뷰어의 내 서재에 남아 있어, 다시 열어 보실 수 있습니다."
-  },
-
-  /* ---------- 4. 분류 버튼 ---------- */
+  /* ---------- 2. 분류 버튼 ---------- */
   filters: [
     { id: "all",       label: "전체" },
     { id: "catechism", label: "교리문답" },
     { id: "puritan",   label: "청교도 고전" },
     { id: "workbook",  label: "교재" },
-    { id: "on-sale",   label: "판매 중" },
     { id: "upcoming",  label: "출간 예정" }
   ],
 
-  /* ---------- 5. 책 목록 ---------- */
-  /* status  : "on-sale"(판매 중) | "upcoming"(출간 예정) | "editing"(교정·편집 중) | "translating"(번역 중)
+  /* ---------- 3. 책 목록 ---------- */
+  /* status  : "upcoming"(출간 예정) | "editing"(교정·편집 중) | "translating"(번역 중)
      formats : 책마다 "EPUB" 또는 "PDF" 하나 (둘 다 넣지 않습니다)
      theme   : "navy" | "forest" | "burgundy" | "ink" | "slate"
-     stores  : 서점 링크가 생기면 주소를 넣으세요. 비워 두면 "출간 후 연결"로 표시됩니다. */
+     stores  : 서점 링크가 생기면 주소를 넣으세요. 비워 두면 서점 안내 문장이 나옵니다. */
   books: [
     {
       id: "sibbes-works-1",
@@ -81,7 +56,6 @@ window.SITE_DATA = {
       category: "puritan",
       status: "translating",
       formats: ["EPUB"],
-      priceNote: "전용 뷰어 열람",
       pages: "약 500쪽",
       theme: "burgundy",
       pattern: "frame",
@@ -100,7 +74,6 @@ window.SITE_DATA = {
         "교회의 심방 — 베드로전서 4:17~19 강해",
         "역자 노트"
       ],
-      buyUrl: "",
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
       sample: [
         { type: "h", text: "일러두기 — 이 판본에 대하여" },
@@ -121,7 +94,6 @@ window.SITE_DATA = {
       category: "puritan",
       status: "upcoming",
       formats: ["EPUB"],
-      priceNote: "전용 뷰어 열람",
       pages: "약 480쪽",
       theme: "forest",
       pattern: "rule",
@@ -136,7 +108,6 @@ window.SITE_DATA = {
         "그리스도와 교회의 혼인 잔치 (이사야 25:6~9)",
         "역자 노트"
       ],
-      buyUrl: "",
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
       sample: [
         { type: "h", text: "전집을 옮기는 순서" },
@@ -157,7 +128,6 @@ window.SITE_DATA = {
       category: "puritan",
       status: "upcoming",
       formats: ["PDF"],
-      priceNote: "전용 뷰어 열람",
       pages: "약 520쪽",
       theme: "ink",
       pattern: "arch",
@@ -173,11 +143,10 @@ window.SITE_DATA = {
         "18~24절 약속의 신실하심",
         "역자 노트"
       ],
-      buyUrl: "",
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
       sample: [
         { type: "h", text: "이 권의 판형에 대하여" },
-        { type: "p", text: "3권은 절 단위 강해라서 장이 길고 인용이 많습니다. 쪽 번호와 각주 위치가 그대로 유지되도록 PDF로 조판해 전용 뷰어에서 열람하실 수 있게 합니다." },
+        { type: "p", text: "3권은 절 단위 강해라서 장이 길고 인용이 많습니다. 쪽 번호와 각주 위치가 그대로 유지되도록 PDF로 조판합니다." },
         { type: "note", text: "본문 미리보기는 번역이 끝나는 대로 이곳에 올립니다." }
       ]
     },
@@ -193,7 +162,6 @@ window.SITE_DATA = {
       category: "catechism",
       status: "upcoming",
       formats: ["PDF"],
-      priceNote: "전용 뷰어 열람",
       pages: "약 120쪽",
       theme: "navy",
       pattern: "frame",
@@ -208,7 +176,6 @@ window.SITE_DATA = {
         "52주 읽기 편성",
         "각주 — 영어 원문과 옮긴이 노트"
       ],
-      buyUrl: "",
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
       sample: [
         { type: "h", text: "일러두기 — 1572년 런던판에 대하여" },
@@ -230,7 +197,6 @@ window.SITE_DATA = {
       category: "workbook",
       status: "upcoming",
       formats: ["EPUB"],
-      priceNote: "전용 뷰어 열람",
       pages: "약 240쪽",
       theme: "slate",
       pattern: "rule",
@@ -248,7 +214,6 @@ window.SITE_DATA = {
         "복습 문제 정답",
         "인쇄용 학습지"
       ],
-      buyUrl: "",
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
       sample: [
         { type: "h", text: "교재를 쓰는 법" },
@@ -259,31 +224,27 @@ window.SITE_DATA = {
     }
   ],
 
-  /* ---------- 6. 소식 ---------- */
-  /* date 는 "YYYY-MM-DD" 형식. isSample: true 이면 [샘플] 표시가 붙습니다. */
+  /* ---------- 4. 소식 ---------- */
+  /* date 는 "YYYY-MM-DD" 형식. */
   notices: [
     {
       date: "2026-12-14",
-      title: "전자책은 Reforming 전용 뷰어로 읽습니다",
-      isSample: true,
-      body: "구입한 책은 파일로 따로 드리지 않고, 홈페이지에서 내려받으실 수 있는 Reforming 전용 뷰어(윈도우 PC·안드로이드)에서 열람하십니다. 책마다 EPUB 또는 PDF 가운데 한 가지로 내며, 뷰어는 두 판형을 모두 엽니다. 맥과 아이폰용 뷰어는 준비 중입니다."
+      title: "Reforming 홈페이지를 열었습니다",
+      body: "출간 준비 상황과 새 소식을 이곳에 올립니다. 아직 세상에 나온 책은 없고, 첫 책의 출간을 준비하고 있습니다. 문의는 reformingforb@gmail.com 으로 보내 주세요."
     },
     {
       date: "2026-12-14",
-      title: "Reforming 홈페이지를 열었습니다",
-      isSample: true,
-      body: "출간 준비 상황과 새 소식을 이곳에 올립니다. 아직 판매 중인 책은 없고, 첫 책의 출간을 준비하고 있습니다. 문의는 reformingforb@gmail.com 으로 보내 주세요."
+      title: "책마다 EPUB 또는 PDF 한 가지 판형으로 냅니다",
+      body: "책의 성격에 따라 EPUB과 PDF 가운데 읽기 좋은 판형 하나를 골라 냅니다. EPUB은 글자 크기와 글꼴을 바꿀 수 있고, PDF는 인쇄본과 같은 조판과 쪽 번호가 그대로 남습니다. 책마다 어느 판형인지는 도서 안내에서 확인하실 수 있습니다."
     },
     {
       date: "2026-12-12",
       title: "리차드 십스 전집을 순서대로 옮깁니다",
-      isSample: true,
       body: "청교도 고전으로는 리차드 십스의 전집을 1권부터 차례로 번역해 출간합니다. 전집 1권에는 『상한 갈대』와 『영혼의 갈등』이 실려 있습니다. 영어 문장을 현대어 한국어로 옮기고, 옮긴 곳은 일러두기와 각주에 밝힙니다."
     },
     {
       date: "2026-12-10",
       title: "하이델베르크 교리문답 영어 초판본과 교재를 준비합니다",
-      isSample: true,
       body: "교리문답은 1572년 런던에서 영어로 처음 나온 판을 저본으로 삼아 현대어로 옮깁니다. 함께 쓰실 교재도 문항별 해설과 성경 근거, 복습 문제로 엮고 있습니다. 출간 일정이 정해지면 다시 알립니다."
     }
   ]

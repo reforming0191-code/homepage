@@ -3,32 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reforming — 개혁주의 고전과 교리문답, 현대어로 옮긴 전자책</title>
-<meta name="description" content="Reforming은 저작권이 만료된 개혁주의 교리문답과 청교도 고전을 영어 판본에서 현대어 한국어로 옮겨, EPUB 또는 PDF 전자책으로 전용 뷰어에서 읽도록 펴내는 1인 출판사입니다.">
+<title>Reforming — 개혁주의 고전과 교리문답, 현대어로 옮긴 출판사</title>
+<meta name="description" content="Reforming은 저작권이 만료된 개혁주의 교리문답과 청교도 고전을 영어 판본에서 현대어 한국어로 옮겨 펴내는 1인 출판사입니다. 도서 소개와 무료 미리보기, 출간 소식, 문의를 이곳에서 안내합니다.">
 <meta name="theme-color" content="#182a3d">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reforming">
-<meta property="og:title" content="Reforming — 개혁주의 고전과 교리문답, 현대어로 옮긴 전자책">
-<meta property="og:description" content="영어로 된 판본을 현대어 한국어로 옮겨 EPUB 또는 PDF 전자책으로 펴내고, 전용 뷰어에서 읽는 1인 출판사 Reforming의 홈페이지입니다.">
+<meta property="og:title" content="Reforming — 개혁주의 고전과 교리문답, 현대어로 옮긴 출판사">
+<meta property="og:description" content="영어로 된 판본을 현대어 한국어로 옮겨 펴내는 1인 출판사 Reforming의 홈페이지입니다. 도서 소개, 무료 미리보기, 출간 소식, 문의를 안내합니다.">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <style>/* style.css가 도착하기 전 원본 853×144 PNG가 크게 깜빡이지 않게 */
 .brand-logo{height:22px;width:auto}</style>
-<link rel="stylesheet" href="./css/style.css?v=20261214c">
-<!--
-  선택 사항: Content-Security-Policy
-  Supabase를 연결한 뒤, 아래 meta 주소표를 head 안에 넣으면 외부 스크립트 실행을 더 좁힐 수 있습니다.
-  YOUR-PROJECT 를 본인 Supabase 프로젝트 ID로 바꾸세요.
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://YOUR-PROJECT.supabase.co; base-uri 'none'; object-src 'none'; form-action 'self'">
--->
+<link rel="stylesheet" href="./css/style.css?v=20261214d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
 <p class="demo-banner" id="demo-banner" hidden>
-  <span class="wrap">홈페이지 초안입니다. 도서·가격·소식 정보는 편집 방법을 보여 드리기 위한 <strong>샘플</strong>이며, 실제 정보로 바꾸실 수 있습니다.</span>
+  <span class="wrap">첫 책의 출간을 준비하고 있습니다. 도서 정보와 출간 일정은 확정되는 대로 이곳에 올립니다.</span>
 </p>
 
 <header class="site-header" id="top">
@@ -45,23 +39,12 @@
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="#direction">출간 방향</a>
       <a href="#books">도서</a>
-      <a href="#guide">구매 안내</a>
-      <a href="#viewer-download">뷰어 다운로드</a>
       <a href="#about">출판사 소개</a>
       <a href="#notices">소식</a>
       <a href="#contact">문의</a>
     </nav>
-
-    <div class="auth-area" id="auth-area">
-      <button class="auth-link" id="library-open" type="button" hidden>내 서재</button>
-      <span class="auth-user" id="auth-user" hidden>
-        <span class="auth-dot" aria-hidden="true"></span>
-        <span class="auth-email" id="auth-user-email"></span>
-        <button class="auth-link auth-link-muted" id="auth-signout" type="button">로그아웃</button>
-      </span>
-      <button class="btn btn-ghost auth-cta" id="auth-open" type="button">로그인</button>
-    </div>
   </div>
 </header>
 
@@ -73,11 +56,11 @@
       <div class="hero-copy">
         <p class="eyebrow">Reformed Classics · 1572–1862</p>
         <h1 id="hero-title">시대를 건너온<br>신앙의 고전을,<br>오늘의 한국어로</h1>
-        <p class="hero-lead" data-site="philosophy">저작권이 만료된 개혁주의 교리문답과 청교도 고전을, 오늘의 한국어로 정직하게 옮깁니다.</p>
+        <p class="hero-lead" data-site="philosophy">저작권이 만료된 개혁주의 교리문답과 청교도 고전을, 영어 판본에서 오늘의 한국어로 옮깁니다.</p>
         <p class="hero-body">요약이나 각색 대신 원문의 문장을 따라가되, 오늘 읽어도 뜻이 통하는 현대어로 옮깁니다. 낯선 낱말은 각주로 풀고, 다듬은 곳은 일러두기에 적습니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#books">전자책 둘러보기</a>
-          <a class="btn btn-ghost" href="#guide">구매 방법</a>
+          <a class="btn btn-primary" href="#books">도서 둘러보기</a>
+          <a class="btn btn-ghost" href="#contact">문의하기</a>
         </div>
         <p class="hero-note" data-site="statusNote">설립 준비 중 — 첫 책의 출간을 준비하고 있습니다.</p>
       </div>
@@ -88,7 +71,7 @@
           <p class="plate-kicker">VERITAS · PIETAS</p>
           <p class="plate-motto">오래 검증된 것을,<br>정확하게 옮깁니다.</p>
           <span class="plate-rule"></span>
-          <p class="plate-foot">영어 판본 → 현대어 번역 · EPUB / PDF · 전용 뷰어</p>
+          <p class="plate-foot">영어 판본 → 현대어 번역 · EPUB / PDF</p>
         </div>
       </div>
     </div>
@@ -116,8 +99,8 @@
         </li>
         <li class="direction-card">
           <span class="direction-num" aria-hidden="true">03</span>
-          <h3>EPUB 또는 PDF, 전용 뷰어로</h3>
-          <p>책마다 EPUB과 PDF 가운데 알맞은 판형 하나로 냅니다. 파일을 넘겨받는 대신 Reforming 전용 뷰어를 열어 바로 읽습니다.</p>
+          <h3>EPUB 또는 PDF</h3>
+          <p>책마다 EPUB과 PDF 가운데 알맞은 판형 하나로 냅니다. EPUB은 글자 크기와 글꼴을 바꿀 수 있고, PDF는 인쇄본과 같은 조판과 쪽 번호가 그대로 남습니다.</p>
         </li>
       </ul>
     </div>
@@ -128,8 +111,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Catalogue</p>
-        <h2 id="books-title">전자책 서점</h2>
-        <p class="section-desc">준비 중인 책과 판매 중인 책을 함께 올립니다. 카드를 누르면 소개·목차·무료 미리보기를 볼 수 있습니다.</p>
+        <h2 id="books-title">도서 안내</h2>
+        <p class="section-desc">준비하고 있는 책을 한자리에 모았습니다. 카드를 누르면 책 소개와 목차를 보실 수 있고, 무료 미리보기로 번역의 일부를 읽어 보실 수 있습니다.</p>
       </header>
 
       <div class="catalog-tools">
@@ -147,98 +130,12 @@
       <ul class="book-grid" id="book-grid"></ul>
 
       <p class="empty-state" id="empty-state" hidden>
-        <span id="empty-default">찾으시는 책이 아직 목록에 없습니다. 다른 낱말로 검색하시거나 <a href="#contact">문의</a>로 알려 주세요.</span>
-        <span id="empty-sale" hidden>지금은 판매 중인 책이 없습니다. 첫 책의 출간을 준비하고 있습니다. <a href="#contact">출간 알림</a>을 신청해 두시면 바로 알려 드립니다.</span>
+        찾으시는 책이 아직 목록에 없습니다. 다른 낱말로 검색하시거나 <a href="#contact">문의</a>로 알려 주세요.
       </p>
 
       <noscript>
-        <p class="empty-state">도서 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 구매 문의는 <a href="#contact">문의 안내</a>를 참고하세요.</p>
+        <p class="empty-state">도서 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 문의는 <a href="#contact">문의 안내</a>를 참고하세요.</p>
       </noscript>
-    </div>
-  </section>
-
-  <!-- 구매 · 이용 안내 -->
-  <section class="guide" id="guide" aria-labelledby="guide-title">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow">Purchase</p>
-        <h2 id="guide-title">구매 · 이용 안내</h2>
-        <p class="section-desc">결제는 판매 페이지에서, 책은 Reforming 전용 뷰어에서 여십니다. 세 단계면 끝납니다.</p>
-      </header>
-
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <h3>책 고르고 결제</h3>
-          <p>책의 <em>전자책 구매하기</em>를 누르면 연결된 판매 페이지로 이동합니다. 카드, 계좌이체, 간편결제 가운데 판매 페이지가 지원하는 방법으로 결제하실 수 있습니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <h3>전용 뷰어 받아 설치</h3>
-          <p>윈도우 PC나 안드로이드 폰에 Reforming 전용 뷰어를 설치합니다. 뷰어는 이 페이지의 <a href="#viewer-download">뷰어 다운로드</a>에서 바로 내려받으실 수 있습니다.</p>
-          <p class="policy-note" data-policy="viewerAccess">구입한 책은 전용 뷰어의 내 서재에 남아 있어, 다시 열어 보실 수 있습니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <h3>뷰어에서 열람</h3>
-          <p>결제한 책이 전용 뷰어의 내 서재에 들어옵니다. 파일을 따로 내려받아 다른 뷰어로 옮기지 않으시고, 뷰어 안에서 바로 읽으십니다.</p>
-        </li>
-      </ol>
-
-      <!-- 전용 뷰어 다운로드 -->
-      <div class="viewer-box" id="viewer-download">
-        <div class="viewer-head">
-          <p class="eyebrow">Viewer</p>
-          <h3>Reforming 전용 뷰어 다운로드</h3>
-          <p class="viewer-desc">전자책은 파일로 따로 받지 않습니다. 아래 뷰어를 내려받아 설치하시면, 구입한 책을 뷰어의 내 서재에서 열람하실 수 있습니다.</p>
-          <p class="viewer-version">최신 버전 <strong data-viewer="version">v1.0.0</strong> · <span data-viewer="updatedAt">2026-12-14</span> 업데이트</p>
-        </div>
-
-        <ul class="viewer-list">
-          <li class="viewer-card">
-            <h4>Windows PC용 뷰어</h4>
-            <p class="viewer-meta">.zip · <span data-viewer-size="pc">약 10.6MB</span></p>
-            <p class="viewer-how">내려받은 파일의 압축을 풀고 <code>실행하기.bat</code>을 두 번 눌러 실행합니다.</p>
-            <a class="btn btn-primary" href="./downloads/ReformingViewer_PC.zip" data-viewer-link="pc" download>PC용 뷰어 내려받기 (.zip)</a>
-          </li>
-          <li class="viewer-card">
-            <h4>안드로이드 폰용 뷰어</h4>
-            <p class="viewer-meta">.apk · <span data-viewer-size="apk">약 10.6MB</span></p>
-            <p class="viewer-how">폰에서 이 파일을 눌러 설치합니다. 처음 한 번은 설정에서 ‘출처를 알 수 없는 앱 허용’을 켜 주세요.</p>
-            <a class="btn btn-primary" href="./downloads/ReformingViewer.apk" data-viewer-link="apk" download>안드로이드 뷰어 내려받기 (.apk)</a>
-          </li>
-        </ul>
-
-        <p class="viewer-note">macOS와 아이폰(iOS)용 뷰어는 아직 준비 중입니다. 지금은 윈도우 PC와 안드로이드 폰에서만 열립니다.</p>
-        <p class="viewer-note">새 버전이 올라오면 다시 받아 설치하거나 덮어써 주세요. 기존 내 서재·책갈피·메모·추가한 글꼴은 그대로 남습니다.</p>
-
-        <details class="viewer-log">
-          <summary>버전 안내 — <span data-viewer="version">v1.0.0</span></summary>
-          <p data-viewer="changelog">첫 배포. EPUB 2.0·3.0, PDF, TXT/MD 열람, 내장 나눔글꼴 8종, 글꼴 추가, 목차·찾기·책갈피·형광펜·메모, 읽어주기(TTS), 전용 암호책(.rfbook) 지원.</p>
-        </details>
-      </div>
-
-      <div class="guide-notes">
-        <div class="guide-note">
-          <h3>책과 판형</h3>
-          <ul class="plain-list">
-            <li>책마다 EPUB 또는 PDF 가운데 한 가지 판형으로 냅니다. 상세 화면의 ‘판형’에서 확인하실 수 있습니다.</li>
-            <li>EPUB은 글자 크기와 글꼴을 바꿀 수 있고, PDF는 인쇄본과 같은 조판과 쪽 번호가 그대로 유지됩니다.</li>
-            <li>전용 뷰어는 두 판형을 모두 엽니다. 동시에 열 수 있는 기기 수는 <span class="tag-todo">[정책 확정 예정]</span>입니다.</li>
-          </ul>
-        </div>
-        <div class="guide-note">
-          <h3>환불과 청약철회</h3>
-          <ul class="plain-list">
-            <li>뷰어에서 책을 열어 보시기 전에는 결제일로부터 7일 안에 청약철회를 하실 수 있습니다.</li>
-            <li>책을 열람한 뒤에는 전자상거래법 제17조 제2항 제5호에 따라 청약철회가 제한됩니다.</li>
-            <li>책이 열리지 않거나 중복 결제된 경우에는 새 판을 올려 드리거나 결제를 취소해 드립니다.</li>
-          </ul>
-          <button class="link-button" type="button" data-open="refund-dialog">환불 정책 전문 보기</button>
-        </div>
-      </div>
-
-      <p class="guide-foot">결제와 열람 권한 부여는 연결된 판매 페이지의 정책을 함께 따릅니다. <button class="link-button" type="button" data-open="terms-dialog">이용약관</button>도 확인해 주세요.</p>
     </div>
   </section>
 
@@ -248,7 +145,7 @@
       <div class="about-copy">
         <p class="eyebrow">About</p>
         <h2 id="about-title">한 사람이 책을 읽고, 한 사람이 문장을 다듬습니다</h2>
-        <p>Reforming은 규모를 키우는 대신 책 한 권을 끝까지 책임지는 쪽을 택한 1인 출판사입니다. 기획과 번역, 교정과 조판, 판매까지 한 사람이 맡고 그 과정을 독자에게 그대로 밝힙니다.</p>
+        <p>Reforming은 규모를 키우는 대신 책 한 권을 끝까지 책임지는 쪽을 택한 1인 출판사입니다. 기획과 번역, 교정과 조판, 출간까지 한 사람이 맡고 그 과정을 독자에게 그대로 밝힙니다.</p>
         <p>오래된 문장을 옮기는 일에는 두 가지 유혹이 있습니다. 오늘의 말로 매끄럽게 바꾸어 원문에서 멀어지거나, 원문에 충실한답시고 읽히지 않는 문장을 남기는 일입니다. Reforming은 그 사이에서 매번 기록을 남기기로 했습니다. 다듬은 곳은 일러두기에, 뜻이 갈리는 곳은 각주에 적습니다.</p>
         <blockquote class="pullquote">
           <p>우리는 새것을 만들지 않습니다. 오래 검증된 것을 정확하게 옮길 뿐입니다.</p>
@@ -285,7 +182,7 @@
       <header class="section-head">
         <p class="eyebrow">Notice</p>
         <h2 id="notices-title">신간 소식 · 공지</h2>
-        <p class="section-desc">출간 일정과 교정 내역, 전자책 이용 안내를 이곳에 올립니다.</p>
+        <p class="section-desc">출간 일정과 번역 진행 상황, 교정 내역을 이곳에 올립니다.</p>
       </header>
 
       <ul class="notice-list" id="notice-list"></ul>
@@ -297,8 +194,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">문의 및 저작권 안내</h2>
-        <p class="section-desc">독자 문의와 오탈자 제보, 서점·기관 제휴를 같은 창구에서 받습니다.</p>
+        <h2 id="contact-title">문의 안내</h2>
+        <p class="section-desc">독자 문의와 오탈자 제보, 출간 문의, 서점·기관 제휴를 같은 창구에서 받습니다.</p>
       </header>
 
       <div class="contact-grid">
@@ -311,9 +208,9 @@
           </div>
           <p class="mail-note" id="copy-status" role="status" aria-live="polite"></p>
           <ul class="mail-topics">
-            <li><strong>독자 문의</strong> — 책 내용, 판형, 구입 방법</li>
+            <li><strong>독자 문의</strong> — 책 내용, 판형, 출간 일정</li>
             <li><strong>오탈자 제보</strong> — 책 이름·판형·위치·해당 문장</li>
-            <li><strong>결제·열람 문제</strong> — 주문번호와 함께 알려 주세요</li>
+            <li><strong>출간 알림</strong> — 기다리시는 책 이름</li>
             <li><strong>제휴</strong> — 서점 입점, 도서관·학교 단체 구입, 강의·모임 사용</li>
           </ul>
         </div>
@@ -329,14 +226,14 @@
             <ul class="plain-list">
               <li>저본으로 삼은 영어 판본은 저작권이 만료된 자료이며, 한국어 번역과 편집·조판은 Reforming에 저작권이 있습니다.</li>
               <li>서평·강의·발제에서 인용하실 때는 책 이름, 옮긴이, 출판사, 쪽수를 밝혀 주세요. 짧은 인용은 별도 허락 없이 가능합니다.</li>
-              <li>본문 전체나 상당 부분을 옮겨 싣는 일, 구입한 전자책의 내용을 공유하거나 재판매하는 일은 허락이 필요합니다.</li>
+              <li>본문 전체나 상당 부분을 옮겨 싣는 일, 전자책 파일을 공유하거나 재판매하는 일은 허락이 필요합니다.</li>
               <li>인용 범위가 애매할 때는 메일로 문의해 주세요. 가능한 범위에서 답장드립니다.</li>
             </ul>
           </section>
 
           <section class="contact-block">
-            <h3>전자책 이용 안내</h3>
-            <p>전자책은 파일로 따로 드리지 않고, Reforming 전용 뷰어(윈도우 PC·안드로이드)에서 열람하십니다. 뷰어는 <a href="#viewer-download">구매 · 이용 안내</a>에서 내려받으실 수 있고, 맥·아이폰용은 준비 중입니다. 열람 범위는 <button class="link-button" type="button" data-open="terms-dialog">이용약관</button>을 따릅니다.</p>
+            <h3>출간 소식 받기</h3>
+            <p>출간을 기다리시는 책이 있으면 <a href="mailto:reformingforb@gmail.com">reformingforb@gmail.com</a>으로 책 이름을 적어 보내 주세요. 일정이 정해지면 같은 주소로 알려 드립니다.</p>
           </section>
         </div>
       </div>
@@ -352,23 +249,14 @@
     </div>
 
     <div class="footer-meta">
-      <p><span data-site="bizOwnerLabel">상호</span> <span data-site="name">Reforming</span> · <span data-site="bizOwnerLabel2">대표</span> <span data-site="bizOwner">[대표자명]</span></p>
-      <p><span data-site="bizRegLabel">사업자등록번호</span> <span data-site="bizRegNo">[사업자등록번호(미정)]</span></p>
-      <p><span data-site="bizMailLabel">통신판매업신고번호</span> <span data-site="bizMailNo">[통신판매업신고번호(미정)]</span></p>
-      <p><span data-site="bizAddrLabel">사업장 주소</span> <span data-site="bizAddr">[사업장 주소(미정)]</span></p>
-      <p>고객 문의 <a id="footer-email" href="mailto:reformingforb@gmail.com">reformingforb@gmail.com</a></p>
+      <p><span data-site="name">Reforming</span> — 개혁주의 고전과 교리문답을 현대어 한국어로 옮기는 1인 출판사</p>
+      <p>문의 <a id="footer-email" href="mailto:reformingforb@gmail.com">reformingforb@gmail.com</a></p>
     </div>
 
     <div class="footer-legal">
       <p>© <span id="footer-year">2026</span> <span data-site="name">Reforming</span>. All rights reserved.</p>
-      <div class="footer-links">
-        <button class="link-button" type="button" data-open="terms-dialog">이용약관</button>
-        <span aria-hidden="true">·</span>
-        <button class="link-button" type="button" data-open="refund-dialog">환불·청약철회</button>
-        <span aria-hidden="true">·</span>
-        <button class="link-button" type="button" data-open="privacy-dialog">개인정보 처리방침</button>
-      </div>
-      <p class="footer-note">전자책을 전용 뷰어로 열람하는 방식으로 판매하는 디지털 콘텐츠 사업자입니다. 종이책은 취급하지 않습니다.</p>
+      <p class="footer-note">번역문과 편집·조판에 대한 권리는 Reforming에 있습니다. 인용은 출처를 밝히면 짧게 하실 수 있고, 그 밖의 이용은 메일로 문의해 주세요.</p>
+      <p class="footer-note">이 홈페이지는 쿠키와 접속 추적 도구를 쓰지 않습니다.</p>
     </div>
   </div>
 </footer>
@@ -389,121 +277,7 @@
   </div>
 </dialog>
 
-<dialog class="sheet legal-dialog" id="terms-dialog" aria-labelledby="terms-title">
-  <div class="sheet-inner">
-    <button class="sheet-close" type="button" data-close="terms-dialog" aria-label="닫기">×</button>
-    <h2 id="terms-title">이용약관 (초안)</h2>
-    <p class="privacy-note">이 문서는 홈페이지 제작을 위한 초안입니다. 사업자 정보와 판매 방식이 확정되면 그에 맞게 고쳐 주세요.</p>
-    <h3>제1조 (목적)</h3>
-    <p>이 약관은 Reforming(이하 “출판사”)이 운영하는 홈페이지에서 전자책(EPUB·PDF)을 사고파는 데 필요한 조건을 정합니다.</p>
-    <h3>제2조 (판매하는 것)</h3>
-    <p>출판사는 저작권이 만료된 영어 판본을 현대어 한국어로 번역한 전자책을 판매합니다. 책마다 EPUB 또는 PDF 가운데 한 가지 판형으로 제공하며, 종이책은 판매하지 않습니다.</p>
-    <h3>제3조 (결제)</h3>
-    <p>결제는 출판사가 연결한 판매 페이지에서 이루어지며, 결제 수단과 승인은 그 판매 페이지의 정책을 따릅니다.</p>
-    <h3>제4조 (열람 방법)</h3>
-    <p>결제가 확인되면 구매자에게 해당 전자책을 전용 뷰어에서 열람할 수 있는 권한을 부여합니다. 전자책 파일은 따로 전송하지 않으며, 열람은 출판사가 제공하는 Reforming 전용 뷰어(윈도우 PC·안드로이드)에서만 이루어집니다. 뷰어는 홈페이지의 구매·이용 안내에서 내려받으실 수 있습니다.</p>
-    <h3>제5조 (저작권)</h3>
-    <p>번역문과 편집·조판에 대한 권리는 출판사에 있습니다. 구입한 전자책은 전용 뷰어를 통한 사적 열람에 쓰며, 내용을 복제·배포·재판매·전송할 수 없습니다.</p>
-    <h3>제6조 (청약철회와 환불)</h3>
-    <p>청약철회와 환불은 전자상거래법과 환불 정책에 따릅니다. 뷰어에서 책을 열어 보기 전에는 7일 안에 청약철회를 할 수 있고, 열람한 뒤에는 제한됩니다.</p>
-    <h3>제7조 (오탈자와 파일 오류)</h3>
-    <p>뷰어에서 책이 열리지 않거나 내용에 오류가 있으면 확인 뒤 새 판을 올려 드리거나 바로잡습니다.</p>
-    <h3>제8조 (분쟁)</h3>
-    <p>이 약관에 정하지 않은 사항은 관계 법령과 상관례를 따릅니다.</p>
-    <p class="privacy-note">공고일: [공고일(미정)] · 시행일: [시행일(미정)]</p>
-  </div>
-</dialog>
-
-<dialog class="sheet legal-dialog" id="refund-dialog" aria-labelledby="refund-title">
-  <div class="sheet-inner">
-    <button class="sheet-close" type="button" data-close="refund-dialog" aria-label="닫기">×</button>
-    <h2 id="refund-title">환불 및 청약철회 정책 (초안)</h2>
-    <p class="privacy-note">이 문서는 홈페이지 제작을 위한 초안입니다. 실제 운영 전에 판매 페이지의 정책과 맞춰 확인해 주세요.</p>
-    <h3>1. 청약철회가 가능한 경우</h3>
-    <p>결제일로부터 7일 안에, 뷰어에서 책을 열어 보기 전이라면 주문을 취소하고 결제 금액 전액을 돌려받으실 수 있습니다.</p>
-    <h3>2. 청약철회가 제한되는 경우</h3>
-    <p>전자책을 열람한 뒤에는 전자상거래법 제17조 제2항 제5호에 따라 청약철회가 제한됩니다. 결제 화면에서 이 내용을 확인하신 뒤 결제를 진행하시게 됩니다.</p>
-    <h3>3. 환불해 드리는 경우</h3>
-    <ul class="plain-list">
-      <li>뷰어에서 책이 열리지 않거나 내용이 손상된 경우 — 새 판을 올려 드리거나 환불</li>
-      <li>중복 결제된 경우 — 중복분 환불</li>
-      <li>결제 금액과 판매 가격이 다른 경우 — 차액 환불</li>
-    </ul>
-    <h3>4. 요청 방법</h3>
-    <p>주문번호와 함께 <span class="privacy-mail">reformingforb@gmail.com</span>로 알려 주세요. 확인 뒤 환불 절차를 안내드립니다. 환불은 결제한 수단으로 돌려드리며, 카드사에 따라 3~5영업일이 걸릴 수 있습니다.</p>
-    <h3>5. 환불이 어려운 경우</h3>
-    <p>구입한 전자책의 내용을 다른 사람에게 공유했거나 재판매한 사실이 확인된 경우에는 환불해 드리지 않습니다.</p>
-    <p class="privacy-note">시행일: [시행일(미정)]</p>
-  </div>
-</dialog>
-
-<dialog class="sheet legal-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
-  <div class="sheet-inner">
-    <button class="sheet-close" type="button" data-close="privacy-dialog" aria-label="닫기">×</button>
-    <h2 id="privacy-title">개인정보 처리방침 (초안)</h2>
-    <p class="privacy-note">이 문서는 홈페이지 제작을 위한 초안입니다. 실제 사업자 정보와 처리 위탁 상황을 확인해 확정해 주세요.</p>
-    <h3>1. 수집하는 개인정보</h3>
-    <p>홈페이지는 로그인과 내 서재를 위해 Supabase를 통해 이메일 주소와 비밀번호(암호화 보관), 구입한 책의 열람 권한을 보관합니다. 로그인하지 않은 방문자의 정보는 스스로 수집하지 않으며, 문의 메일을 보내실 때 적어 주신 이메일 주소와 문의 내용만 받습니다. 결제 정보는 연결된 판매 페이지에서 처리하며 출판사가 카드 정보를 보관하지 않습니다.</p>
-    <h3>2. 이용 목적</h3>
-    <p>받은 정보는 문의 응대, 열람 권한 관리, 오탈자 확인, 제휴 논의에만 사용합니다.</p>
-    <h3>3. 보유 기간</h3>
-    <p>문의 응대가 끝난 뒤 3년간 보관하고 파기합니다. 관련 법령이 보존을 요구하는 경우에는 그 기간을 따릅니다.</p>
-    <h3>4. 제3자 제공</h3>
-    <p>법령에 따른 경우를 제외하고 문의자의 정보를 제3자에게 제공하지 않습니다.</p>
-    <h3>5. 쿠키와 추적 도구</h3>
-    <p>홈페이지는 쿠키, 접속 통계, 광고·분석 도구를 사용하지 않습니다. 외부 서버에서 불러오는 스크립트는 없으며, 로그인 기능을 쓸 때만 Supabase 서버와 통신합니다.</p>
-    <h3>6. 문의</h3>
-    <p>개인정보 관련 문의는 <span class="privacy-mail">reformingforb@gmail.com</span>로 보내 주세요.</p>
-    <p class="privacy-note">시행일: [시행일(미정)]</p>
-  </div>
-</dialog>
-
-<dialog class="sheet auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
-  <div class="sheet-inner">
-    <button class="sheet-close" type="button" data-close="auth-dialog" aria-label="닫기">×</button>
-    <p class="eyebrow">Members</p>
-    <h2 id="auth-title" class="auth-title">Reforming 계정</h2>
-    <p class="auth-sub">구입한 전자책을 서재에 모아 두고 전용 뷰어에서 열람할 수 있습니다.</p>
-
-    <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
-      <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="auth-form" data-auth-tab="signin">로그인</button>
-      <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="auth-form" data-auth-tab="signup">회원가입</button>
-    </div>
-
-    <form id="auth-form" novalidate>
-      <label class="auth-label" for="auth-email-input">이메일</label>
-      <input class="auth-input" id="auth-email-input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
-
-      <label class="auth-label" for="auth-password">비밀번호</label>
-      <input class="auth-input" id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
-      <p class="auth-hint" id="auth-hint">8자 이상으로 정해 주세요.</p>
-
-      <button class="btn btn-primary btn-lg auth-submit" id="auth-submit" type="submit">로그인</button>
-    </form>
-
-    <p class="auth-msg" id="auth-msg" role="status" aria-live="polite"></p>
-
-    <p class="auth-note" id="auth-demo-note" hidden>
-      아직 Supabase가 연결되지 않았습니다. <code>js/supabase-config.js</code>에 프로젝트 주소와 anon 키를 넣으면 로그인과 서재가 켜집니다. 자세한 방법은 <code>README.md</code>의 ‘Supabase 연결’을 봐 주세요.
-    </p>
-    <p class="auth-foot" id="auth-foot-note">비밀번호는 Supabase에 암호화되어 저장되며, 홈페이지는 비밀번호를 따로 보관하지 않습니다.</p>
-  </div>
-</dialog>
-
-<dialog class="sheet drawer" id="library-dialog" aria-labelledby="library-title">
-  <div class="sheet-inner drawer-inner">
-    <button class="sheet-close" type="button" data-close="library-dialog" aria-label="닫기">×</button>
-    <p class="eyebrow">My Library</p>
-    <h2 id="library-title" class="drawer-title">내 서재</h2>
-    <p class="drawer-sub" id="library-sub">구입한 전자책을 모아 둡니다.</p>
-    <p class="drawer-viewer">전용 뷰어가 필요하신가요? <button class="link-button" type="button" data-goto="viewer-download">뷰어 내려받기</button></p>
-    <div class="library-body" id="library-body"></div>
-  </div>
-</dialog>
-
-<script src="./js/catalog-data.js?v=20261214c"></script>
-<script src="./js/supabase-config.js?v=20261214c"></script>
-<script src="./js/app.js?v=20261214c"></script>
-<script src="./js/auth.js?v=20261214c"></script>
+<script src="./js/catalog-data.js?v=20261214d"></script>
+<script src="./js/app.js?v=20261214d"></script>
 </body>
 </html>

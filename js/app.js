@@ -16,7 +16,6 @@
     : [{ id: "all", label: "전체" }];
 
   var STATUS = {
-    "on-sale": "판매 중",
     upcoming: "출간 예정",
     editing: "교정 · 편집 중",
     translating: "번역 중"
@@ -46,12 +45,6 @@
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
-  function formatPrice(value) {
-    var num = Number(value);
-    if (!isFinite(num) || num <= 0) return "";
-    return num.toLocaleString("ko-KR") + (SITE.currency || "원");
-  }
-
   function hasEmail() {
     return typeof SITE.email === "string" && SITE.email.indexOf("@") > 0;
   }
@@ -65,10 +58,6 @@
 
   function statusLabel(book) {
     return STATUS[book.status] || "준비 중";
-  }
-
-  function isOnSale(book) {
-    return book.status === "on-sale";
   }
 
   function filterLabel(id) {
@@ -85,6 +74,15 @@
     return null;
   }
 
+  function storeLinks(book) {
+    var links = [];
+    STORE_LABELS.forEach(function (store) {
+      var url = (book.stores && book.stores[store.key]) || "";
+      if (url) links.push({ label: store.label, url: url });
+    });
+    return links;
+  }
+
   /* ---------- 사이트 문구 채우기 ---------- */
 
   function applySite() {
@@ -94,20 +92,13 @@
       if (typeof value === "string" && value) fields[i].textContent = value;
     }
 
-    var policies = DATA.policies || {};
-    var notes = document.querySelectorAll("[data-policy]");
-    for (var j = 0; j < notes.length; j++) {
-      var policy = policies[notes[j].getAttribute("data-policy")];
-      if (typeof policy === "string" && policy) notes[j].textContent = policy;
-    }
-
     var banner = document.getElementById("demo-banner");
     if (banner) banner.hidden = SITE.demoBanner !== true;
 
     var year = document.getElementById("footer-year");
     if (year) year.textContent = String(new Date().getFullYear());
 
-    var emailNodes = document.querySelectorAll("#contact-email, #footer-email, .privacy-mail");
+    var emailNodes = document.querySelectorAll("#contact-email, #footer-email");
     for (var k = 0; k < emailNodes.length; k++) {
       emailNodes[k].textContent = SITE.email || "[이메일]";
     }
@@ -123,32 +114,6 @@
     var footerMail = document.getElementById("footer-email");
     if (footerMail) {
       footerMail.setAttribute("href", hasEmail() ? "mailto:" + SITE.email : "#contact");
-    }
-  }
-
-  /* ---------- 전용 뷰어 안내 채우기 ---------- */
-
-  function applyViewer() {
-    var VIEWER = DATA.viewer || {};
-
-    var fields = document.querySelectorAll("[data-viewer]");
-    for (var i = 0; i < fields.length; i++) {
-      var value = VIEWER[fields[i].getAttribute("data-viewer")];
-      if (typeof value === "string" && value) fields[i].textContent = value;
-    }
-
-    var sizes = document.querySelectorAll("[data-viewer-size]");
-    for (var j = 0; j < sizes.length; j++) {
-      var key = sizes[j].getAttribute("data-viewer-size");
-      var size = key === "pc" ? VIEWER.pcSize : (key === "apk" ? VIEWER.apkSize : "");
-      if (typeof size === "string" && size) sizes[j].textContent = size;
-    }
-
-    var links = document.querySelectorAll("[data-viewer-link]");
-    for (var k = 0; k < links.length; k++) {
-      var kind = links[k].getAttribute("data-viewer-link");
-      var url = kind === "pc" ? VIEWER.pcUrl : (kind === "apk" ? VIEWER.apkUrl : "");
-      if (typeof url === "string" && url) links[k].setAttribute("href", url);
     }
   }
 
@@ -188,51 +153,19 @@
     cover.appendChild(el("span", "cover-foot", book.year || ""));
 
     if (size === "sm" && book.sample && book.sample.length) {
-      cover.appendChild(el("span", "cover-badge", "샘플"));
+      cover.appendChild(el("span", "cover-badge", "미리보기"));
     }
     return cover;
   }
 
-  /* ---------- 구매 버튼 ---------- */
-
-  function buildBuyAction(book, size) {
-    var base = "btn " + (size === "large" ? "btn-primary btn-lg" : "btn-buy");
-
-    if (isOnSale(book) && book.buyUrl) {
-      var link = el("a", base, "전자책 구매하기");
-      link.href = book.buyUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.setAttribute("data-buy", book.id);
-      return link;
-    }
-
-    if (isOnSale(book) && !book.buyUrl) {
-      var pending = el("span", base + " is-disabled", "판매 링크 준비 중");
-      pending.setAttribute("aria-disabled", "true");
-      return pending;
-    }
-
-    var notify = el("a", base, "출간 알림 신청");
-    notify.href = mailHref("출간 알림 신청 — " + book.title);
-    notify.setAttribute("data-notify", book.id);
-    if (!hasEmail()) {
-      notify.setAttribute("title", "catalog-data.js 에 이메일 주소를 넣으면 메일이 열립니다.");
-    }
-    return notify;
-  }
-
-  function buildPriceLine(book) {
-    var wrap = el("p", "book-price");
-    var amount = formatPrice(book.price);
-    if (amount) {
-      if (!isOnSale(book)) wrap.appendChild(el("span", "price-lead", "출간 예정가 "));
-      wrap.appendChild(el("span", "price-value", amount));
-    } else {
-      wrap.appendChild(el("span", "price-value", "가격 미정"));
-    }
-    if (book.priceNote) wrap.appendChild(el("span", "price-note", book.priceNote));
-    return wrap;
+  function buildBadges(book) {
+    var badges = el("p", "book-badges");
+    badges.appendChild(el("span", "badge badge-" + (book.status || "upcoming"), statusLabel(book)));
+    if (book.category) badges.appendChild(el("span", "badge badge-cat", filterLabel(book.category)));
+    (book.formats || []).forEach(function (format) {
+      badges.appendChild(el("span", "badge badge-format", format));
+    });
+    return badges;
   }
 
   /* ---------- 도서 카드 ---------- */
@@ -240,7 +173,6 @@
   function matches(book) {
     var okFilter;
     if (activeFilter === "all") okFilter = true;
-    else if (activeFilter === "on-sale") okFilter = isOnSale(book);
     else if (activeFilter === "upcoming") okFilter = book.status === "upcoming";
     else okFilter = book.category === activeFilter;
 
@@ -267,28 +199,23 @@
 
     var body = el("div", "book-card-body");
 
-    var badges = el("p", "book-badges");
-    badges.appendChild(el("span", "badge badge-" + (book.status || "upcoming"), statusLabel(book)));
-    if (book.category) badges.appendChild(el("span", "badge badge-cat", filterLabel(book.category)));
-    (book.formats || []).forEach(function (format) {
-      badges.appendChild(el("span", "badge badge-format", format));
-    });
-
     var titleWrap = el("h3", "book-title");
     var titleBtn = el("button", "title-button", book.title);
     titleBtn.type = "button";
     titleBtn.setAttribute("data-open-book", book.id);
     titleWrap.appendChild(titleBtn);
 
-    body.appendChild(badges);
+    body.appendChild(buildBadges(book));
     body.appendChild(titleWrap);
     if (book.subtitle) body.appendChild(el("p", "book-subtitle", book.subtitle));
     if (book.author) body.appendChild(el("p", "book-author", book.author));
-
-    body.appendChild(buildPriceLine(book));
+    if (book.summary) body.appendChild(el("p", "book-summary", book.summary));
 
     var actions = el("div", "book-actions");
-    actions.appendChild(buildBuyAction(book, "small"));
+    var detail = el("button", "btn btn-primary", "책 소개");
+    detail.type = "button";
+    detail.setAttribute("data-open-book", book.id);
+    actions.appendChild(detail);
 
     if (book.sample && book.sample.length) {
       var preview = el("button", "btn btn-outline", "무료 미리보기");
@@ -318,17 +245,47 @@
 
     if (empty) empty.hidden = shown.length !== 0;
 
-    var saleEmpty = document.getElementById("empty-sale");
-    var defaultEmpty = document.getElementById("empty-default");
-    var showSaleMessage = shown.length === 0 && !query && activeFilter === "on-sale";
-    if (saleEmpty) saleEmpty.hidden = !showSaleMessage;
-    if (defaultEmpty) defaultEmpty.hidden = showSaleMessage;
-
     if (status) {
       status.textContent = query
         ? "‘" + query + "’ 검색 결과 " + shown.length + "권"
         : filterLabel(activeFilter) + " " + shown.length + "권";
     }
+  }
+
+  /* ---------- 출간 안내 ---------- */
+
+  function buildPublishBox(book) {
+    var box = el("div", "publish-box");
+    box.appendChild(el("p", "publish-lead", statusLabel(book) + "입니다"));
+
+    var links = storeLinks(book);
+    if (links.length) {
+      var note = el("p", "publish-note", "출간되면 아래 서점에서 만나보실 수 있습니다.");
+      box.appendChild(note);
+      var stores = el("ul", "store-list");
+      links.forEach(function (item) {
+        var li = el("li", "store-item");
+        var a = el("a", "store-link", item.label);
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        li.appendChild(a);
+        stores.appendChild(li);
+      });
+      box.appendChild(stores);
+    } else {
+      box.appendChild(el("p", "publish-note", "출간되면 주요 서점을 통해 만나보실 수 있습니다. 일정이 정해지면 소식란에 올리고, 문의로 책 이름을 남겨 주시면 메일로도 알려 드립니다."));
+    }
+
+    if (book.sample && book.sample.length) {
+      var actions = el("div", "publish-actions");
+      var sampleBtn = el("button", "btn btn-primary", "무료 미리보기");
+      sampleBtn.type = "button";
+      sampleBtn.setAttribute("data-open-sample", book.id);
+      actions.appendChild(sampleBtn);
+      box.appendChild(actions);
+    }
+    return box;
   }
 
   /* ---------- 도서 상세 ---------- */
@@ -350,15 +307,7 @@
 
     var main = el("div", "detail-main");
 
-    var badges = el("p", "book-badges");
-    badges.appendChild(el("span", "badge badge-" + (book.status || "upcoming"), statusLabel(book)));
-    if (book.category) {
-      badges.appendChild(el("span", "badge badge-cat", filterLabel(book.category)));
-    }
-    (book.formats || []).forEach(function (format) {
-      badges.appendChild(el("span", "badge badge-format", format));
-    });
-    main.appendChild(badges);
+    main.appendChild(buildBadges(book));
 
     var h2 = el("h2", "detail-title", book.title);
     h2.id = "book-dialog-title";
@@ -367,7 +316,7 @@
     if (book.subtitle) main.appendChild(el("p", "detail-sub", book.subtitle));
 
     var specs = el("dl", "detail-specs");
-    specRow(specs, "원저자", book.author);
+    specRow(specs, "지은이", book.author);
     specRow(specs, "원제", book.originalTitle);
     specRow(specs, book.sourceLabel || "저본", [book.year, book.originalLang].filter(Boolean).join(" · "));
     specRow(specs, "판형", (book.formats || []).join(" / "));
@@ -375,28 +324,7 @@
     specRow(specs, "옮긴이", SITE.name || "Reforming");
     main.appendChild(specs);
 
-    var box = el("div", "buy-box");
-    var priceRow = el("div", "buy-price-row");
-    priceRow.appendChild(el("strong", "buy-price", formatPrice(book.price) || "가격 미정"));
-    if (book.priceNote) priceRow.appendChild(el("span", "buy-price-note", book.priceNote));
-    box.appendChild(priceRow);
-
-    var actions = el("div", "buy-actions");
-    actions.appendChild(buildBuyAction(book, "large"));
-    if (book.sample && book.sample.length) {
-      var sampleBtn = el("button", "btn btn-outline", "무료 미리보기");
-      sampleBtn.type = "button";
-      sampleBtn.setAttribute("data-open-sample", book.id);
-      actions.appendChild(sampleBtn);
-    }
-    box.appendChild(actions);
-
-    var buyNote = el("p", "buy-note");
-    buyNote.textContent = isOnSale(book) && book.buyUrl
-      ? "결제는 연결된 판매 페이지에서 이루어집니다. 결제가 끝나면 전용 뷰어의 내 서재에서 이 책을 열람하실 수 있습니다."
-      : "아직 판매 전입니다. 알림을 신청해 주시면 출간과 동시에 알려 드립니다.";
-    box.appendChild(buyNote);
-    main.appendChild(box);
+    main.appendChild(buildPublishBox(book));
 
     if (book.description) {
       main.appendChild(el("h3", "detail-h3", "책 소개"));
@@ -412,23 +340,13 @@
       main.appendChild(toc);
     }
 
-    main.appendChild(el("h3", "detail-h3", "다른 서점에서 구매"));
-    var stores = el("ul", "store-list");
-    STORE_LABELS.forEach(function (store) {
-      var url = (book.stores && book.stores[store.key]) || "";
-      var item = el("li", "store-item");
-      if (url) {
-        var a = el("a", "store-link", store.label);
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        item.appendChild(a);
-      } else {
-        item.appendChild(el("span", "store-off", store.label + " · 출간 후 연결"));
-      }
-      stores.appendChild(item);
-    });
-    main.appendChild(stores);
+    var mail = el("p", "detail-foot");
+    mail.appendChild(document.createTextNode("이 책에 대해 궁금한 점은 "));
+    var link = el("a", null, SITE.email || "문의");
+    link.href = mailHref("Reforming 도서 문의 — " + book.title);
+    mail.appendChild(link);
+    mail.appendChild(document.createTextNode(" 으로 보내 주세요."));
+    main.appendChild(mail);
 
     wrap.appendChild(main);
     return wrap;
@@ -456,15 +374,10 @@
     });
     wrap.appendChild(bodyBox);
 
-    var foot = el("div", "sample-buy");
-    var price = el("p", "sample-price");
-    price.appendChild(el("strong", null, formatPrice(book.price) || "가격 미정"));
-    if (book.priceNote) price.appendChild(el("span", null, book.priceNote));
-    foot.appendChild(price);
-
-    var row = el("div", "sample-buy-actions");
-    row.appendChild(buildBuyAction(book, "large"));
-    var detailBtn = el("button", "btn btn-ghost", "책 소개 보기");
+    var foot = el("div", "sample-foot");
+    foot.appendChild(el("p", "sample-foot-note", "미리보기는 번역의 일부입니다. 출간본과 문장이 다를 수 있습니다."));
+    var row = el("div", "sample-foot-actions");
+    var detailBtn = el("button", "btn btn-primary", "책 소개 보기");
     detailBtn.type = "button";
     detailBtn.setAttribute("data-open-book", book.id);
     row.appendChild(detailBtn);
@@ -490,7 +403,6 @@
 
       summary.appendChild(el("time", "notice-date", notice.date || ""));
       summary.appendChild(el("span", "notice-title", notice.title || ""));
-      if (notice.isSample) summary.appendChild(el("span", "badge badge-sample", "샘플"));
       summary.appendChild(el("span", "notice-caret", "＋"));
 
       details.appendChild(summary);
@@ -611,13 +523,6 @@
             dest.scrollIntoView({ behavior: "smooth", block: "start" });
           }, 80);
         }
-        return;
-      }
-
-      var opener = target.closest("[data-open]");
-      if (opener) {
-        event.preventDefault();
-        openSheet(opener.getAttribute("data-open"), null, opener);
         return;
       }
 
@@ -749,21 +654,8 @@
 
   /* ---------- 시작 ---------- */
 
-  /* 다른 파일(js/auth.js)이 쓰는 작은 연결고리 */
-  window.REFORMING = {
-    el: el,
-    clear: clear,
-    formatPrice: formatPrice,
-    findBook: findBook,
-    buildCover: buildCover,
-    openSheet: openSheet,
-    closeSheet: closeSheet,
-    statusLabel: statusLabel
-  };
-
   function init() {
     applySite();
-    applyViewer();
     renderFilters();
     renderBooks();
     renderNotices();
