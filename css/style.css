@@ -677,6 +677,7 @@ h1, h2, h3, h4 {
 .badge-translating { color: #46545f; background: #f0f4f7; border-color: #cbd6de; }
 .badge-sample { color: #7a5c2e; background: transparent; border: 1px dashed #cfb789; }
 .badge-cat { color: var(--ink-soft); background: #fff; }
+.badge-format { color: #34495c; background: #edf2f7; border-color: #c8d6e2; font-weight: 600; letter-spacing: .04em; }
 
 .book-title {
   font-size: 1.03rem;
@@ -824,6 +825,105 @@ h1, h2, h3, h4 {
   color: rgba(231, 222, 208, .7);
 }
 .guide-foot .link-button { color: #e9d5a8; }
+
+/* ---------- 전용 뷰어 다운로드 ---------- */
+.viewer-box {
+  margin: 0 0 2.6rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid rgba(201, 168, 110, .35);
+  background: rgba(8, 15, 22, .35);
+  scroll-margin-top: 96px;
+}
+.viewer-head .eyebrow { margin-bottom: .35rem; }
+.viewer-head h3 { font-size: clamp(1.15rem, 2.4vw, 1.35rem); margin-bottom: .5rem; }
+.viewer-desc {
+  font-size: .92rem;
+  line-height: 1.8;
+  color: rgba(231, 222, 208, .82);
+  max-width: 56rem;
+}
+.viewer-version {
+  font-size: .8rem;
+  color: rgba(231, 222, 208, .7);
+  margin: 0 0 1.3rem;
+}
+.viewer-version strong {
+  color: #e9d5a8;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.viewer-list {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(231, 222, 208, .16);
+  border: 1px solid rgba(231, 222, 208, .16);
+}
+.viewer-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  background: rgba(18, 32, 46, .78);
+  padding: 1.3rem 1.25rem 1.4rem;
+}
+.viewer-card h4 { font-size: 1rem; color: #f7f0e2; margin: 0; }
+.viewer-meta {
+  font-size: .74rem;
+  letter-spacing: .04em;
+  color: rgba(201, 168, 110, .9);
+  margin: 0;
+}
+.viewer-how {
+  font-size: .84rem;
+  line-height: 1.75;
+  color: rgba(231, 222, 208, .78);
+  margin: 0 0 .8rem;
+}
+.viewer-how code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .82em;
+  padding: .05em .32em;
+  border: 1px solid rgba(231, 222, 208, .25);
+  background: rgba(231, 222, 208, .08);
+  white-space: nowrap;
+}
+.viewer-card .btn { margin-top: auto; width: 100%; white-space: normal; text-align: center; }
+.viewer-card .btn-primary {
+  background: #e9d5a8;
+  border-color: #e9d5a8;
+  color: #182a3d;
+}
+.viewer-card .btn-primary:hover {
+  background: #f7eccf;
+  border-color: #f7eccf;
+  color: #12202e;
+}
+.viewer-note {
+  font-size: .8rem;
+  line-height: 1.7;
+  color: rgba(231, 222, 208, .62);
+  margin: 0 0 .35rem;
+}
+.viewer-log {
+  margin-top: .9rem;
+  border-top: 1px solid rgba(231, 222, 208, .16);
+  padding-top: .8rem;
+}
+.viewer-log summary {
+  font-size: .82rem;
+  color: #e9d5a8;
+  cursor: pointer;
+}
+.viewer-log p {
+  font-size: .8rem;
+  line-height: 1.7;
+  color: rgba(231, 222, 208, .68);
+  margin: .6rem 0 0;
+}
 
 .plain-list {
   margin: 0;
@@ -1446,6 +1546,13 @@ dialog.drawer .sheet-close {
   word-break: break-all;
   line-height: 1.6;
 }
+.drawer-viewer {
+  font-size: .78rem;
+  color: var(--ink-mute);
+  margin: -.7rem 0 1rem;
+  line-height: 1.6;
+}
+.drawer-viewer .link-button { font-size: .78rem; }
 
 .library-body { display: flex; flex-direction: column; gap: .85rem; flex: 1; }
 .lib-state { font-size: .93rem; color: var(--ink-soft); margin: .3rem 0 0; line-height: 1.7; }
@@ -1513,6 +1620,7 @@ dialog.drawer .sheet-close {
   .direction-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: 1.2rem; }
   .guide-notes { grid-template-columns: 1fr; }
+  .viewer-list { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-legal { grid-column: 1 / -1; text-align: left; }
   .footer-links { justify-content: flex-start; }

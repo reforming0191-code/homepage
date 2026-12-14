@@ -1,10 +1,11 @@
 # Reforming 출판사 홈페이지
 
-원전 직역 전자책(EPUB·PDF)을 소개하고 **홈페이지에서 바로 팔 수 있는** 정적 웹사이트입니다.
+영어 판본을 현대어 한국어로 옮긴 전자책(EPUB 또는 PDF)을 소개하고 **홈페이지에서 바로 팔 수 있는** 정적 웹사이트입니다.
+전자책은 파일로 넘기지 않고 **Reforming 전용 뷰어**에서 열람하며, 그 뷰어(윈도우 PC·안드로이드)도 이 홈페이지에서 바로 내려받습니다.
 HTML·CSS·자바스크립트만으로 돌아가서 GitHub Pages, Netlify, Cloudflare Pages 어디에나 **무료로**, **HTTPS 주소로** 올릴 수 있습니다.
 
-- **전자책 서점**: 책 목록·검색·분류, 가격, 무료 미리보기, 판매 페이지로 이어지는 구매 단추, 서점 링크
-- **구매·다운로드 안내**, **이용약관·환불·개인정보 처리방침** 초안
+- **전자책 서점**: 책 목록·검색·분류, 책마다 EPUB/PDF 판형 표시, 가격, 무료 미리보기, 판매 페이지로 이어지는 구매 단추
+- **구매·이용 안내**, **전용 뷰어 다운로드(PC·APK)**, **이용약관·환불·개인정보 처리방침** 초안
 - **로그인 · 내 서재 (Supabase 무료 플랜)**: 가입한 독자가 구입한 책을 모아 보고 다시 내려받기 — **주소·키 입력 완료**, `supabase_schema.sql` 실행만 남았습니다
 - 추적 도구·쿠키·광고·외부 글꼴: **하나도 없음**
 - 결제: 스마트스토어·Gumroad·Littly 같은 **바깥 판매 페이지로 연결**하는 방식 (카드 정보를 홈페이지가 받지 않습니다)
@@ -17,8 +18,12 @@ HTML·CSS·자바스크립트만으로 돌아가서 GitHub Pages, Netlify, Cloud
 ```
 index.html                홈페이지 본문 (그대로 두세요)
 404.html                  없는 주소로 들어왔을 때 보이는 페이지
+downloads/
+  ReformingViewer_PC.zip  ★ 윈도우 PC용 전용 뷰어 (압축을 풀고 실행하기.bat)
+  ReformingViewer.apk     ★ 안드로이드 폰용 전용 뷰어 (폰에서 바로 설치)
+  viewer-version.json     뷰어 버전 정보 (자동 업데이트 확인용)
 css/style.css             디자인 (색·글꼴은 맨 위 :root 에 모여 있음)
-js/catalog-data.js        ★ 내용 전부 — 출판사 정보 / 책 / 가격 / 소식
+js/catalog-data.js        ★ 내용 전부 — 출판사 정보 / 전용 뷰어 / 책 / 가격 / 소식
 js/supabase-config.js     ★ Supabase 주소와 publishable 키 (이미 입력됨)
 js/app.js                 화면 동작 (그대로 두세요)
 js/auth.js                로그인·내 서재 동작 (그대로 두세요)
@@ -79,7 +84,7 @@ site: {
   taglineShort: "개혁주의 고전 · 교리문답",
   philosophy: "저작권이 만료된 …",           // 히어로의 소개 문장
   statusNote: "설립 준비 중 — …",
-  email: "hello@reforming.kr",             // ★ 실제 이메일로 바꾸세요
+  email: "reformingforb@gmail.com",        // 문의·환불·오탈자 제보가 모두 이 주소로 옵니다
   bizOwner: "[대표자명]",
   bizRegNo: "[사업자등록번호(미정)]",
   bizMailNo: "[통신판매업신고번호(미정)]",
@@ -104,10 +109,11 @@ site: {
   originalTitle: "The Shorter Catechism",
   year: "1647",
   originalLang: "영어",
-  category: "catechism",                 // catechism(교리문답) 또는 puritan(청교도 고전)
+  category: "catechism",                 // catechism(교리문답) / puritan(청교도 고전) / workbook(교재)
   status: "on-sale",                     // on-sale / upcoming / editing / translating
+  formats: ["EPUB"],                     // 책마다 "EPUB" 또는 "PDF" 하나만 (둘 다 넣지 않습니다)
   price: 14900,                          // 숫자만. 화면에는 14,900원
-  priceNote: "EPUB 3.0 + PDF 합본",
+  priceNote: "전용 뷰어 열람",
   pages: "약 320쪽",
   theme: "forest",                       // 표지 색: navy / forest / burgundy / ink / slate
   pattern: "rule",                       // 표지 무늬: frame / rule / arch
@@ -127,6 +133,8 @@ site: {
 ```
 
 - `sample` 을 지우면 '무료 미리보기' 단추가 사라집니다. `type` 은 `h`, `p`, `q`, `a`, `note` 다섯 가지.
+- `formats` 는 카드와 상세 화면의 '판형'에 그대로 나옵니다. EPUB은 글자 크기를 바꾸는 책, PDF는 조판을 그대로 두어야 하는 책에 쓰세요.
+- 번역 소개 문구는 "영어 판본을 현대어 한국어로 옮긴다"까지만 씁니다. 원어 사본을 그대로 옮긴다는 식의 표현이나, 모든 판본을 문장마다 나란히 대조한다는 약속은 쓰지 마세요.
 - 책을 지우려면 그 `{ ... },` 덩어리를 통째로 지우면 됩니다.
 
 ### 3-3. 소식 추가
@@ -136,6 +144,30 @@ site: {
 ```
 
 `isSample: true` 는 제목 옆에 `샘플` 표시를 붙입니다.
+
+### 3-4. 전용 뷰어 버전 올리기 (업데이트)
+
+새 뷰어를 만들었을 때는 **파일과 숫자만 바꾸면** 홈페이지에 곧바로 반영됩니다.
+
+1. `downloads/ReformingViewer_PC.zip`, `downloads/ReformingViewer.apk` 를 새 파일로 바꿉니다.
+2. `js/catalog-data.js` 의 `viewer` 를 고칩니다.
+   ```js
+   viewer: {
+     version: "v1.0.1",              // 화면에 '최신 버전'으로 표시
+     updatedAt: "2026-12-20",        // '업데이트' 날짜
+     pcUrl: "./downloads/ReformingViewer_PC.zip",
+     apkUrl: "./downloads/ReformingViewer.apk",
+     pcSize: "약 10.6MB",
+     apkSize: "약 10.6MB",
+     changelog: "v1.0.1 (2026-12-20) — 무엇이 바뀌었는지 한 줄로 적습니다."
+   }
+   ```
+3. `downloads/viewer-version.json` 의 `version`·`updatedAt`·`notes` 도 같은 값으로 맞춥니다.
+   (나중에 PC 뷰어에 `업데이트.bat` 같은 자동 확인 기능을 붙일 때 이 파일을 읽습니다.)
+4. 커밋·푸시하면 1~2분 뒤 사이트에 새 버전·변경 내역이 보입니다.
+
+> 안드로이드 APK는 같은 서명 키로 계속 빌드해야 덮어쓰기 설치가 됩니다. PC 뷰어는 사용자 자료를
+> `data/`·`user_fonts/` 에 두므로 새 zip으로 바꿔도 내 서재·책갈피·메모·추가 글꼴이 그대로 남습니다.
 
 ---
 
@@ -207,8 +239,8 @@ key:  "sb_publishable_…"   (publishable 키 — 공개되어도 되는 키입�
 1. 판매처(스마트스토어·Gumroad 등)의 **결제 완료 웹훅**을 받습니다.
 2. **Edge Function** 하나를 만들어, 서명을 검증한 뒤 service_role 키로 `orders`(status='paid')와 `user_library` 에 기록합니다.
    (service_role 키는 Edge Function 환경 변수에만 둡니다.)
-3. 파일은 Storage **비공개 버킷**에 두고, `createSignedUrl()` 로 짧게 만료되는 링크를 `download_url` 에 넣습니다.
-   링크가 없으면 서재에는 `파일 준비 중` 으로 표시됩니다.
+3. 전자책은 홈페이지가 파일로 내려주지 않습니다. 결제가 확인되면 `user_library` 에 **열람 권한 한 줄**만 넣고,
+   독자는 전용 뷰어에서 그 책을 엽니다. (서재 화면에는 '전용 뷰어에서 열람' 단추가 나옵니다.)
 
 이 단계까지 가면 "결제하면 자동으로 서재에 들어오는" 구조가 완성됩니다. 웹훅·Edge Function 작성이 필요하면 요청해 주세요.
 
@@ -232,7 +264,8 @@ key:  "sb_publishable_…"   (publishable 키 — 공개되어도 되는 키입�
 - [ ] **통신판매업 신고** — 전자책을 파는 순간 신고 대상입니다. 정부24/관할 구청에서 신고하고 **통신판매업신고번호**를 `bizMailNo` 에 넣으세요.
 - [ ] **사업자등록** — 출판업은 면세 사업입니다. 기존 과외 사업자와 별도로 등록하는 순서는 1월에 다시 안내드린 내용을 참고하세요.
 - [ ] **대표자·주소** — `bizOwner`, `bizAddr`. **사업장 주소만**. 집 주소는 넣지 마세요(비상주 사무실 주소 사용).
-- [ ] **이메일** — `site.email`. 판매·환불·오탈자 문의가 모두 이 주소로 옵니다.
+- [x] **이메일** — `site.email` = `reformingforb@gmail.com` (판매·환불·오탈자 문의가 모두 이 주소로 옵니다)
+- [ ] **전용 뷰어 파일** — 뷰어를 새로 빌드했으면 `downloads/` 의 zip·apk와 `viewer.version` 을 함께 올리세요.
 - [ ] **약관의 `[시행일(미정)]`** — 실제 공개일로 채우세요.
 - [ ] **다운로드 링크 유효기간·기기 수** — 판매 페이지 정책과 같게 `policies` 를 채우세요.
 - [ ] **초안 띠 끄기** — `demoBanner: false`.
@@ -299,7 +332,7 @@ python3 -m http.server 8000
 | 화면이 하얗게만 나옴 | F12 → Console. `catalog-data.js` 문법 오류일 가능성 |
 | GitHub Pages 주소가 404 | Settings → Pages 의 Branch(`main` / `/ (root)`), `index.html` 위치 |
 | 수정했는데 그대로 | Ctrl+Shift+R 새로고침. 배포 반영에 1~2분 |
-| 고친 화면이 예전 모습으로 계속 보임 | `index.html` 아래쪽 `./css/style.css?v=20261214b`, `./js/…js?v=20261214b` 의 날짜를 `20261215` 처럼 한 단계 올리면 브라우저가 새 파일을 받습니다 |
+| 고친 화면이 예전 모습으로 계속 보임 | `index.html` 아래쪽 `./css/style.css?v=20261214c`, `./js/…js?v=20261214c` 의 날짜를 `20261215` 처럼 한 단계 올리면 브라우저가 새 파일을 받습니다 |
 
 ---
 
@@ -309,4 +342,4 @@ python3 -m http.server 8000
 - **도서별 상세 페이지 분리** — 검색 노출(SEO)에 유리합니다.
 - **뉴스레터** 링크(스티비 등) — 소식란 아래 단추 하나로.
 - **검색 엔진 등록** — Google Search Console / 네이버 서치어드바이저.
-- **서재의 서명 다운로드** — Storage 비공개 버킷 + `createSignedUrl()` 로 링크 만료·재발급 관리.
+- **뷰어 자동 업데이트** — `downloads/viewer-version.json` 을 읽어 새 버전을 알려 주는 `업데이트.bat`.

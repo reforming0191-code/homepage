@@ -286,18 +286,13 @@
 
     var bought = shortDate(row && row.granted_at);
     if (bought) main.appendChild(el("p", "lib-date", bought + " 구입"));
+    main.appendChild(el("p", "lib-hint", "구입한 책은 Reforming 전용 뷰어의 내 서재에서 열립니다."));
 
     var actions = el("div", "lib-actions");
-    var url = row && row.download_url ? String(row.download_url) : "";
-    if (url) {
-      var link = el("a", "btn btn-buy", "내려받기");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      actions.appendChild(link);
-    } else {
-      actions.appendChild(el("span", "lib-pending", "파일 준비 중"));
-    }
+    var viewerBtn = el("button", "btn btn-buy", "전용 뷰어에서 열람");
+    viewerBtn.type = "button";
+    viewerBtn.setAttribute("data-goto", "viewer-download");
+    actions.appendChild(viewerBtn);
 
     if (book.id) {
       var detail = el("button", "btn btn-outline", "책 소개");
@@ -325,7 +320,7 @@
 
   function renderEmpty(body) {
     body.appendChild(stateMessage("아직 서재에 담긴 책이 없습니다."));
-    body.appendChild(el("p", "lib-hint", "전자책을 구입하시면 결제 확인 뒤 이곳에 자동으로 들어옵니다."));
+    body.appendChild(el("p", "lib-hint", "전자책을 구입하시면 결제 확인 뒤 이곳에 들어오고, 전용 뷰어에서 열람하실 수 있습니다."));
     var btn = el("button", "btn btn-ghost lib-cta", "도서 목록 보기");
     btn.type = "button";
     btn.addEventListener("click", function () {

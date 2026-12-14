@@ -126,6 +126,32 @@
     }
   }
 
+  /* ---------- 전용 뷰어 안내 채우기 ---------- */
+
+  function applyViewer() {
+    var VIEWER = DATA.viewer || {};
+
+    var fields = document.querySelectorAll("[data-viewer]");
+    for (var i = 0; i < fields.length; i++) {
+      var value = VIEWER[fields[i].getAttribute("data-viewer")];
+      if (typeof value === "string" && value) fields[i].textContent = value;
+    }
+
+    var sizes = document.querySelectorAll("[data-viewer-size]");
+    for (var j = 0; j < sizes.length; j++) {
+      var key = sizes[j].getAttribute("data-viewer-size");
+      var size = key === "pc" ? VIEWER.pcSize : (key === "apk" ? VIEWER.apkSize : "");
+      if (typeof size === "string" && size) sizes[j].textContent = size;
+    }
+
+    var links = document.querySelectorAll("[data-viewer-link]");
+    for (var k = 0; k < links.length; k++) {
+      var kind = links[k].getAttribute("data-viewer-link");
+      var url = kind === "pc" ? VIEWER.pcUrl : (kind === "apk" ? VIEWER.apkUrl : "");
+      if (typeof url === "string" && url) links[k].setAttribute("href", url);
+    }
+  }
+
   /* ---------- 분류 버튼 ---------- */
 
   function renderFilters() {
@@ -243,6 +269,10 @@
 
     var badges = el("p", "book-badges");
     badges.appendChild(el("span", "badge badge-" + (book.status || "upcoming"), statusLabel(book)));
+    if (book.category) badges.appendChild(el("span", "badge badge-cat", filterLabel(book.category)));
+    (book.formats || []).forEach(function (format) {
+      badges.appendChild(el("span", "badge badge-format", format));
+    });
 
     var titleWrap = el("h3", "book-title");
     var titleBtn = el("button", "title-button", book.title);
@@ -323,8 +353,11 @@
     var badges = el("p", "book-badges");
     badges.appendChild(el("span", "badge badge-" + (book.status || "upcoming"), statusLabel(book)));
     if (book.category) {
-      badges.appendChild(el("span", "badge badge-cat", book.category === "catechism" ? "교리문답" : "청교도 고전"));
+      badges.appendChild(el("span", "badge badge-cat", filterLabel(book.category)));
     }
+    (book.formats || []).forEach(function (format) {
+      badges.appendChild(el("span", "badge badge-format", format));
+    });
     main.appendChild(badges);
 
     var h2 = el("h2", "detail-title", book.title);
@@ -336,8 +369,8 @@
     var specs = el("dl", "detail-specs");
     specRow(specs, "원저자", book.author);
     specRow(specs, "원제", book.originalTitle);
-    specRow(specs, "저본", [book.year, book.originalLang].filter(Boolean).join(" · "));
-    specRow(specs, "판형", (book.formats || ["EPUB 3.0", "PDF"]).join(" / "));
+    specRow(specs, book.sourceLabel || "저본", [book.year, book.originalLang].filter(Boolean).join(" · "));
+    specRow(specs, "판형", (book.formats || []).join(" / "));
     specRow(specs, "분량", book.pages);
     specRow(specs, "옮긴이", SITE.name || "Reforming");
     main.appendChild(specs);
@@ -360,7 +393,7 @@
 
     var buyNote = el("p", "buy-note");
     buyNote.textContent = isOnSale(book) && book.buyUrl
-      ? "결제는 연결된 판매 페이지에서 이루어집니다. 결제가 끝나면 EPUB·PDF 파일을 내려받는 링크를 메일로 보내 드립니다."
+      ? "결제는 연결된 판매 페이지에서 이루어집니다. 결제가 끝나면 전용 뷰어의 내 서재에서 이 책을 열람하실 수 있습니다."
       : "아직 판매 전입니다. 알림을 신청해 주시면 출간과 동시에 알려 드립니다.";
     box.appendChild(buyNote);
     main.appendChild(box);
@@ -566,6 +599,21 @@
         return;
       }
 
+      var gotoBtn = target.closest("[data-goto]");
+      if (gotoBtn) {
+        event.preventDefault();
+        var gotoId = gotoBtn.getAttribute("data-goto");
+        var openDialog = target.closest("dialog");
+        if (openDialog) closeSheet(openDialog);
+        var dest = document.getElementById(gotoId);
+        if (dest) {
+          window.setTimeout(function () {
+            dest.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }
+        return;
+      }
+
       var opener = target.closest("[data-open]");
       if (opener) {
         event.preventDefault();
@@ -715,6 +763,7 @@
 
   function init() {
     applySite();
+    applyViewer();
     renderFilters();
     renderBooks();
     renderNotices();
