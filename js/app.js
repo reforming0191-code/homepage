@@ -141,6 +141,19 @@
     });
   }
 
+  /* ---------- 미리보기 여부 ---------- */
+
+  /* catalog-data.js 의 previewReady 가 true 인 책에만 [무료 미리보기] 를 띄웁니다.
+     sample 에는 [이 책에 대하여] 같은 머리말만 있고 본문 샘플 번역이 아직 없는 책은
+     previewReady: false 로 두어, "미리보기" 배지·단추가 약속을 못 지키는 일을 막습니다. */
+  function hasPreview(book) {
+    return !!(book && book.previewReady === true && book.sample && book.sample.length);
+  }
+
+  function hasIntro(book) {
+    return !!(book && book.sample && book.sample.length);
+  }
+
   /* ---------- 표지 그림 (CSS) ---------- */
 
   function buildCover(book, size) {
@@ -152,7 +165,7 @@
     cover.appendChild(el("span", "cover-title", book.title));
     cover.appendChild(el("span", "cover-foot", book.year || ""));
 
-    if (size === "sm" && book.sample && book.sample.length) {
+    if (size === "sm" && hasPreview(book)) {
       cover.appendChild(el("span", "cover-badge", "미리보기"));
     }
     return cover;
@@ -217,11 +230,16 @@
     detail.setAttribute("data-open-book", book.id);
     actions.appendChild(detail);
 
-    if (book.sample && book.sample.length) {
+    if (hasPreview(book)) {
       var preview = el("button", "btn btn-outline", "무료 미리보기");
       preview.type = "button";
       preview.setAttribute("data-open-sample", book.id);
       actions.appendChild(preview);
+    } else if (hasIntro(book)) {
+      var intro = el("button", "btn btn-outline", "이 책에 대하여");
+      intro.type = "button";
+      intro.setAttribute("data-open-sample", book.id);
+      actions.appendChild(intro);
     }
 
     body.appendChild(actions);
@@ -277,13 +295,21 @@
       box.appendChild(el("p", "publish-note", "출간되면 주요 서점을 통해 만나보실 수 있습니다. 일정이 정해지면 소식란에 올리고, 문의로 책 이름을 남겨 주시면 메일로도 알려 드립니다."));
     }
 
-    if (book.sample && book.sample.length) {
+    if (hasPreview(book)) {
       var actions = el("div", "publish-actions");
       var sampleBtn = el("button", "btn btn-primary", "무료 미리보기");
       sampleBtn.type = "button";
       sampleBtn.setAttribute("data-open-sample", book.id);
       actions.appendChild(sampleBtn);
       box.appendChild(actions);
+    } else if (hasIntro(book)) {
+      box.appendChild(el("p", "publish-note", "무료 미리보기(본문 샘플 번역)는 번역을 마친 뒤 공개합니다."));
+      var introActions = el("div", "publish-actions");
+      var introBtn = el("button", "btn btn-outline", "이 책에 대하여");
+      introBtn.type = "button";
+      introBtn.setAttribute("data-open-sample", book.id);
+      introActions.appendChild(introBtn);
+      box.appendChild(introActions);
     }
     return box;
   }
@@ -352,11 +378,12 @@
     return wrap;
   }
 
-  /* ---------- 무료 미리보기 ---------- */
+  /* ---------- 이 책에 대하여 / 무료 미리보기 ---------- */
 
   function buildSample(book) {
+    var ready = hasPreview(book);
     var wrap = el("article", "sample");
-    wrap.appendChild(el("p", "sample-kicker", "무료 미리보기 · 샘플 번역"));
+    wrap.appendChild(el("p", "sample-kicker", ready ? "무료 미리보기 · 샘플 번역" : "이 책에 대하여"));
 
     var h2 = el("h2", "sample-title", book.title);
     h2.id = "sample-dialog-title";
@@ -375,7 +402,9 @@
     wrap.appendChild(bodyBox);
 
     var foot = el("div", "sample-foot");
-    foot.appendChild(el("p", "sample-foot-note", "미리보기는 번역의 일부입니다. 출간본과 문장이 다를 수 있습니다."));
+    foot.appendChild(el("p", "sample-foot-note", ready
+      ? "미리보기는 번역의 일부입니다. 출간본과 문장이 다를 수 있습니다."
+      : "무료 미리보기(본문 샘플 번역)는 번역을 마친 뒤 이곳에 올립니다."));
     var row = el("div", "sample-foot-actions");
     var detailBtn = el("button", "btn btn-primary", "책 소개 보기");
     detailBtn.type = "button";

@@ -41,7 +41,10 @@ window.SITE_DATA = {
      category: "catechism"(교리문답) | "puritan"(청교도 고전)
      formats : 책마다 "EPUB" 또는 "PDF" 하나 (둘 다 넣지 않습니다)
      theme   : "navy" | "forest" | "burgundy" | "ink" | "slate"
-     stores  : 서점 링크가 생기면 주소를 넣으세요. 비워 두면 서점 안내 문장이 나옵니다. */
+     stores  : 서점 링크가 생기면 주소를 넣으세요. 비워 두면 서점 안내 문장이 나옵니다.
+     previewReady : true 이면 [무료 미리보기] 배지·단추가 뜽니다.
+                    sample 에 본문 샘플 번역을 실제로 넣은 뒤에 true 로 바꾸세요.
+                    false 이면 배지가 없고, 단추는 [이 책에 대하여] 로 나갑니다. */
   books: [
     {
       id: "sibbes-description-of-christ",
@@ -68,6 +71,8 @@ window.SITE_DATA = {
         "그리스도께서 부르심을 이루심"
       ],
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
+      // 본문 샘플 번역이 아직 없습니다 — [무료 미리보기] 대신 [이 책에 대하여] 로 나갑니다.
+      previewReady: false,
       sample: [
         { type: "h", text: "이 책에 대하여" },
         { type: "p", text: "이 번역은 리차드 십스가 마태복음 12:18을 따라 전한 세 편의 설교를 옮긴 것입니다. 이 설교는 1639년 런던에서 『신적 빛의 광선』(Beams of Divine Light)에 실려 처음 나왔고, 십스가 세상을 떠난 뒤에 인쇄되었습니다. 뒤에 이어지는 『상한 갈대』는 바로 이 설교들에서 시작합니다." },
@@ -99,6 +104,8 @@ window.SITE_DATA = {
         "52주 읽기 편성"
       ],
       stores: { kyobo: "", yes24: "", aladin: "", milli: "" },
+      // 본문 샘플 번역이 아직 없습니다 — [무료 미리보기] 대신 [이 책에 대하여] 로 나갑니다.
+      previewReady: false,
       sample: [
         { type: "h", text: "이 책에 대하여" },
         { type: "p", text: "이 번역은 1572년 런던에서 리처드 존스가 찍어 낸 A Catechisme for Children 을 저본으로 삼았습니다. 윌리엄 터너가 라틴어에서 영어로 옮긴 첫 판이며, 이 판의 문장을 따라갔습니다." },
