@@ -6,8 +6,12 @@
 <title>찾으시는 페이지가 없습니다 — Reforming</title>
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./css/style.css?v=20261216a">
+<!-- GitHub Pages 는 /homepage/ 아래 어느 주소로 들어와도 이 파일을 404 로 내보냅니다.
+     그때 상대주소(./css/…)는 없는 하위 폴더를 가리켜 화면이 스타일 없이 나오므로,
+     이 파일 안의 주소는 사이트 뿌리(/homepage/)부터 적습니다.
+     (다른 주소로 옮기면 이 네 줄만 바꾸면 됩니다.) -->
+<link rel="icon" href="/homepage/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/homepage/css/style.css?v=20261216a">
 </head>
 <body>
 <main id="main">
@@ -18,8 +22,8 @@
         <h1>찾으시는 페이지가 없습니다</h1>
         <p class="hero-lead">주소가 바뀌었거나, 아직 만들지 않은 페이지입니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="./index.html">홈으로 돌아가기</a>
-          <a class="btn btn-ghost" href="./index.html#books">도서 목록 보기</a>
+          <a class="btn btn-primary" href="/homepage/">홈으로 돌아가기</a>
+          <a class="btn btn-ghost" href="/homepage/#books">도서 목록 보기</a>
         </div>
       </div>
     </div>
