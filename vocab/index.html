@@ -2457,9 +2457,10 @@ input[type="range"] {
       });
       var body = {contents: [{role: 'user', parts: parts}],
                   generationConfig: {responseMimeType: 'application/json'}};
-      return fetch(GEMINI_BASE + '/models/' + encodeURIComponent(name) + ':generateContent?key=' + encodeURIComponent(key), {
+      /* API 키는 요청 주소가 아니라 헤더로 보낸다 — 로그·프록시·브라우저 기록에 주소가 남지 않게. */
+      return fetch(GEMINI_BASE + '/models/' + encodeURIComponent(name) + ':generateContent', {
         method: 'POST',
-        headers: {'Content-Type': 'application/json'},
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
         body: JSON.stringify(body)
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (payload) {
@@ -2482,7 +2483,7 @@ input[type="range"] {
       });
     }
     function discoverModel() {
-      return fetch(GEMINI_BASE + '/models?key=' + encodeURIComponent(key)).then(function (response) {
+      return fetch(GEMINI_BASE + '/models', {headers: {'x-goog-api-key': key}}).then(function (response) {
         return response.json();
       }).then(function (payload) {
         var names = ((payload && payload.models) || []).filter(function (item) {
