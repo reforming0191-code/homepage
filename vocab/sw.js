@@ -1,7 +1,7 @@
 /* sw.js — 단어 시험기 웹앱의 오프라인 캐시 (홈 화면에 추가한 아이폰 사파리용) */
 'use strict';
 
-var CACHE_NAME = 'vocab-webapp-v1-20261217';
+var CACHE_NAME = 'vocab-webapp-v1-20261218';
 var SHELL = [
   './',
   './index.html',

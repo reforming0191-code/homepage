@@ -1966,7 +1966,7 @@ input[type="range"] {
   var DEFAULT_MODEL = 'gemini-3.5-flash-lite';
   /* 모델이 붐빌 때(503/429 · high demand) 바로 실패하지 않고 차례로 다시 해 보는 모델들. */
   var GEMINI_FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-  var GEMINI_BUSY_NOTE = 'Gemini가 지금 붐빕니다(high demand). 잠시 뒤 다시 시도해 주세요.';
+  var GEMINI_BUSY_NOTE = 'AI가 지금 바빠요. 잠시 뒤 다시 해 주세요.';
   var GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 
   function isBusyGeminiError(error) {
@@ -2075,7 +2075,7 @@ input[type="range"] {
       var name = (file && file.name) || '사진';
       var mime = imageMime(file);
       var reader = new FileReader();
-      reader.onerror = function () { reject(usageError('사진을 읽지 못했습니다. 다시 골라 주세요.')); };
+      reader.onerror = function () { reject(usageError('사진을 읽지 못했어요. 사진을 다시 골라 주세요.')); };
       reader.onload = function () {
         var raw = String(reader.result || '');
         var image = new Image();
@@ -2084,7 +2084,7 @@ input[type="range"] {
             resolve({data: withImageMime(raw, mime), type: mime, name: name});
             return;
           }
-          reject(usageError('사진을 열지 못했습니다. JPG·PNG·HEIC 사진으로 다시 올려 주세요.'));
+          reject(usageError('이 사진은 열 수 없어요. JPG·PNG·HEIC 사진으로 다시 골라 주세요.'));
         };
         image.onload = function () {
           var limit = 1600;
@@ -2186,7 +2186,7 @@ input[type="range"] {
         });
       }
       return response.json().catch(function () {
-        throw usageError('서버 응답을 읽지 못했습니다.');
+        throw usageError('프로그램이 보낸 답을 읽지 못했어요. 다시 해 주세요.');
       }).then(function (payload) {
         if (!response.ok || payload.ok === false) {
           throw usageError(payload.error || ('서버 오류 (' + response.status + ')'));
@@ -2194,7 +2194,7 @@ input[type="range"] {
         return payload;
       });
     }, function () {
-      throw usageError('프로그램과 연결이 끊겼습니다. 컴퓨터의 실행 창이 켜져 있는지 확인해 주세요.');
+      throw usageError('컴퓨터 프로그램과 연결되지 않았어요. 컴퓨터에서 프로그램이 켜져 있는지 확인해 주세요.');
     });
   };
 
@@ -2374,7 +2374,7 @@ input[type="range"] {
     settings.hasKey = !!key;
     settings.keyMasked = key ? (key.length <= 8 ? key.charAt(0) + '…' : key.slice(0, 4) + '…' + key.slice(-4)) : '';
     return Promise.resolve({
-      ok: true, app: '단어 발음 시험', version: '1.4', standalone: true,
+      ok: true, app: '단어 발음 시험', version: '1.6.2', standalone: true,
       memoryOnly: this.memoryOnly, storageNote: this.storageError,
       settings: settings, sets: sets, sessions: sessions,
       lastSession: last ? {id: last.id, setName: last.setName, mode: last.mode,
@@ -2399,7 +2399,7 @@ input[type="range"] {
   LocalStore.prototype.saveSet = function (payload) {
     var cleaned = CORE.normalizeEntries(payload.entries || []);
     if (!cleaned.entries.length) {
-      return Promise.reject(usageError('저장할 단어가 없습니다. 단어를 한 개 이상 넣어 주세요.'));
+      return Promise.reject(usageError('저장할 단어가 없어요. 단어를 한 개 이상 넣어 주세요.'));
     }
     var stamp = new Date().toISOString();
     var id = payload.id || CORE.newId('s');
@@ -2431,7 +2431,7 @@ input[type="range"] {
   LocalStore.prototype.parseText = function (text) {
     var items = CORE.parsePasted(text);
     if (!items.length) {
-      return Promise.reject(usageError("단어를 찾지 못했습니다. 한 줄에 'apple 사과' 처럼 적어 주세요."));
+      return Promise.reject(usageError("단어를 찾지 못했어요. 한 줄에 'apple 사과'처럼 적어 주세요."));
     }
     return Promise.resolve(items);
   };
@@ -2439,7 +2439,7 @@ input[type="range"] {
   LocalStore.prototype.gemini = function (prompt, images) {
     var key = String((this.doc.settings && this.doc.settings.geminiKey) || '').trim();
     if (!key) {
-      return Promise.reject(usageError('Gemini API 키가 없습니다. [설정]에서 키를 넣어 주세요.\n키는 aistudio.google.com 에서 무료로 만들 수 있습니다.'));
+      return Promise.reject(usageError('Gemini API 키가 없어요. [설정]에서 키를 넣어 주세요.\n키는 aistudio.google.com 에서 무료로 만들 수 있어요.'));
     }
     var model = CORE.cleanCell(this.doc.settings.geminiModel) || DEFAULT_MODEL;
     var queue = [model];
@@ -2466,7 +2466,7 @@ input[type="range"] {
         return response.json().catch(function () { return {}; }).then(function (payload) {
           if (!response.ok) {
             var detail = (payload && payload.error && payload.error.message) || ('HTTP ' + response.status);
-            var error = usageError('Gemini 호출에 실패했습니다. (' + detail + ')\n키와 인터넷 연결을 확인해 주세요.');
+            var error = usageError('AI가 대답하지 못했어요. 인터넷 연결과 API 키를 확인해 주세요. (' + detail + ')');
             error.status = response.status;
             throw error;
           }
@@ -2476,7 +2476,7 @@ input[type="range"] {
           });
           var text = chunks.join('');
           if (!text.trim()) {
-            throw usageError('Gemini가 빈 답을 보냈습니다. 잠시 뒤 다시 해 주세요.');
+            throw usageError('AI가 아직 대답을 하지 못했어요. 잠시 뒤 다시 해 주세요.');
           }
           return text;
         });
@@ -2529,8 +2529,8 @@ input[type="range"] {
       var items = normalizeOcrItems(payload, wanted);
       if (!items.length) {
         throw usageError(wanted === 'headword'
-          ? '사진에서 표제어를 찾지 못했습니다. 표제어가 크게 보이게 다시 찍거나, [표제어 + 유의어·반의어 포함 뽑기]로 바꿔 보세요.'
-          : '사진에서 단어를 찾지 못했습니다. 단어가 크게 보이도록 다시 찍어 보세요.');
+          ? '사진에서 표제어를 찾지 못했어요. 표제어가 크게 보이게 다시 찍거나, [표제어 + 유의어·반의어 포함 뽑기]로 바꿔 보세요.'
+          : '사진에서 단어를 찾지 못했어요. 단어가 크게 보이게 다시 찍어 보세요.');
       }
       return {items: items, scope: wanted,
               language: payload.language || CORE.guessLanguage(items.map(function (row) { return row.word; }).join(' ')) || 'en'};
@@ -2546,19 +2546,19 @@ input[type="range"] {
     } else {
       var found = null;
       this.doc.sets.forEach(function (item) { if (item.id === payload.setId) { found = item; } });
-      if (!found) { return Promise.reject(usageError('시험 볼 단어장을 고르지 않았습니다.')); }
+      if (!found) { return Promise.reject(usageError('시험 볼 단어장을 고르지 않았어요.')); }
       entries = found.entries || [];
       setName = found.name;
       setId = found.id;
       language = language || found.language;
     }
-    if (!entries.length) { return Promise.reject(usageError('시험 볼 단어가 없습니다.')); }
+    if (!entries.length) { return Promise.reject(usageError('시험 볼 단어가 없어요.')); }
     var scope = CORE.normalizeScope(payload.scope ||
       (this.doc.settings && this.doc.settings.defaultScope) || 'all');
     var items = CORE.planDrill(entries, payload.mode, payload.count, payload.seed, scope);
     if (!items.length) {
       return Promise.reject(usageError(scope === 'headword'
-        ? CORE.SCOPE_HEADWORD_EMPTY : '출제할 단어가 없습니다.'));
+        ? CORE.SCOPE_HEADWORD_EMPTY : '출제할 단어가 없어요.'));
     }
     var options = CORE.presetOptions(payload.preset, payload.options || {});
     var session = {
@@ -2582,7 +2582,7 @@ input[type="range"] {
 
   LocalStore.prototype.finishDrill = function (id) {
     var session = this.findSession(id);
-    if (!session) { return Promise.reject(usageError('시험 기록을 찾지 못했습니다.')); }
+    if (!session) { return Promise.reject(usageError('시험 기록을 찾지 못했어요.')); }
     session.completedAt = new Date().toISOString();
     this.persist();
     return Promise.resolve(JSON.parse(JSON.stringify(session)));
@@ -2641,7 +2641,7 @@ input[type="range"] {
       if (row.status === 'correct' || row.status === 'unknown') { return false; }
       return !wanted || wanted[row.no];
     });
-    if (!rows.length) { return Promise.reject(usageError('오답노트에 담을 틀린 단어가 없습니다.')); }
+    if (!rows.length) { return Promise.reject(usageError('오답노트에 담을 틀린 단어가 없어요.')); }
     var stamp = new Date().toISOString();
     var added = 0, updated = 0;
     rows.forEach(function (row) {
@@ -2688,7 +2688,7 @@ input[type="range"] {
 
   LocalStore.prototype.downloadWrongCsv = function () {
     return this.wrongList().then(function (words) {
-      if (!words.length) { throw usageError('내보낼 오답이 없습니다.'); }
+      if (!words.length) { throw usageError('내보낼 오답이 없어요.'); }
       download('오답노트.csv', CORE.csvOfWrong(words), 'text/csv;charset=utf-8');
     });
   };
@@ -2719,15 +2719,15 @@ input[type="range"] {
   };
 
   LocalStore.prototype.openFolder = function () {
-    return Promise.reject(usageError('폰 파일에서는 기록 폴더가 없습니다. 기록은 이 브라우저 안에 저장됩니다.'));
+    return Promise.reject(usageError('폰 파일에서는 기록 폴더를 열 수 없어요. 기록은 이 브라우저 안에 저장돼요.'));
   };
   LocalStore.prototype.lanInfo = function () { return Promise.resolve({on: false, url: ''}); };
   LocalStore.prototype.lanStart = function () {
-    return Promise.reject(usageError('폰 파일에서는 폰 접속을 켤 필요가 없습니다.'));
+    return Promise.reject(usageError('폰 파일에서는 폰 접속을 켤 필요가 없어요.'));
   };
   LocalStore.prototype.lanStop = function () { return Promise.resolve({on: false}); };
   LocalStore.prototype.exportMobile = function () {
-    return Promise.reject(usageError('이미 폰 파일로 열고 있습니다. PC 프로그램에서 내보내 주세요.'));
+    return Promise.reject(usageError('이미 폰 파일로 열고 있어요. PC 프로그램에서 내보내 주세요.'));
   };
 
   // ── 폰 파일 안에서 쓰는 작은 AI 도우미 ──────────────────────────
@@ -3169,7 +3169,7 @@ input[type="range"] {
   function imagesPayload(bucket) {
     var list = bucket === 'sheet' ? S.sheets : S.photos;
     if (!list.length) {
-      return Promise.reject(new Error('사진이 없습니다. 먼저 사진을 찍거나 골라 주세요.'));
+      return Promise.reject(new Error('사진이 없어요. 먼저 사진을 찍거나 골라 주세요.'));
     }
     return Promise.all(list.map(function (file) { return window.VD_STORE.prepareImage(file); }))
       .then(function (images) {
@@ -3177,7 +3177,7 @@ input[type="range"] {
           return sum + String((image && image.data) || '').length;
         }, 0);
         if (total > MAX_IMAGE_PAYLOAD) {
-          throw new Error('사진이 너무 큽니다. HEIC 사진은 줄이지 않고 그대로 보내니 '
+          throw new Error('사진이 너무 커요. HEIC 사진은 줄이지 않고 그대로 보내니 '
                           + '한 번에 3장 이하로 올려 주세요.');
         }
         return images;
@@ -3263,7 +3263,7 @@ input[type="range"] {
 
   function loadSet(id) {
     STORE.getSet(id).then(function (item) {
-      if (!item) { toast('단어장을 찾지 못했습니다.', true); return; }
+      if (!item) { toast('단어장을 찾지 못했어요.', true); return; }
       S.setId = item.id;
       S.setName = item.name;
       S.setLanguage = item.language || 'en';
@@ -3571,7 +3571,7 @@ input[type="range"] {
     return new Promise(function (resolve) {
       if (!text) { resolve(); return; }
       if (!('speechSynthesis' in window)) {
-        toast('이 브라우저에서는 발음이 나오지 않습니다. 크롬이나 삼성 인터넷으로 열어 주세요.', true);
+        toast('이 브라우저에서는 소리가 나지 않아요. 크롬이나 삼성 인터넷으로 열어 주세요.', true);
         resolve();
         return;
       }
@@ -3744,7 +3744,7 @@ input[type="range"] {
     };
     if (choice === 'current') {
       var entries = S.entries.filter(function (row) { return CORE.cleanCell(row.word); });
-      if (!entries.length) { toast('시험 볼 단어가 없습니다. 먼저 단어를 넣어 주세요.', true); return; }
+      if (!entries.length) { toast('시험 볼 단어가 없어요. 먼저 단어를 넣어 주세요.', true); return; }
       payload.entries = entries;
       payload.setName = $('setName').value.trim() || '지금 목록';
       payload.language = $('setLanguage').value;
@@ -4061,7 +4061,7 @@ input[type="range"] {
     var entries = S.result.rows.filter(function (row) {
       return row.status !== 'correct' && row.status !== 'unknown';
     }).map(function (row) { return {word: row.word, meaning: row.meaning}; });
-    if (!entries.length) { toast('틀린 단어가 없습니다. 모두 맞았어요!', true); return; }
+    if (!entries.length) { toast('틀린 단어가 없어요. 모두 맞았어요!', true); return; }
     var kept = CORE.keptText(S.result);
     var options = S.session.options || {};
     busy('틀린 단어로 시험을 준비하는 중…');
@@ -4120,7 +4120,7 @@ input[type="range"] {
     var rows = S.wrong.filter(function (row) {
       return !ids.length || ids.indexOf(row.id) >= 0;
     });
-    if (!rows.length) { toast('오답노트가 비어 있습니다.', true); return; }
+    if (!rows.length) { toast('오답노트가 비어 있어요.', true); return; }
     var entries = rows.map(function (row) { return {word: row.word, meaning: row.meaning}; });
     busy('틀린 단어로 시험을 준비하는 중…');
     STORE.startDrill({entries: entries, setName: '오답노트', mode: 'random', scope: 'all',
@@ -4232,7 +4232,7 @@ input[type="range"] {
     if (!text) { return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast('주소를 복사했습니다.'); })
-        .catch(function () { toast('복사하지 못했습니다. 주소를 손으로 적어 주세요.', true); });
+        .catch(function () { toast('복사하지 못했어요. 주소를 손으로 적어 주세요.', true); });
     } else {
       toast('주소를 길게 눌러 복사해 주세요.');
     }
@@ -4325,7 +4325,7 @@ input[type="range"] {
         return;
       }
       if (!('speechSynthesis' in window)) {
-        toast('이 브라우저에서는 발음이 나오지 않습니다. 크롬으로 열어 주세요.', true);
+        toast('이 브라우저에서는 소리가 나지 않아요. 크롬으로 열어 주세요.', true);
         return;
       }
       try { window.speechSynthesis.cancel(); } catch (error) { /* 없음 */ }
@@ -4481,7 +4481,7 @@ input[type="range"] {
       window.speechSynthesis.onvoiceschanged = fillVoices;
       setTimeout(fillVoices, 600);
     } else {
-      toast('이 브라우저에서는 발음이 나오지 않습니다. 크롬이나 삼성 인터넷으로 열어 주세요.', true);
+      toast('이 브라우저에서는 소리가 나지 않아요. 크롬이나 삼성 인터넷으로 열어 주세요.', true);
     }
 
     S.voiceURI = (function () {
