@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료실 — Reforming</title>
+<meta name="description" content="Reforming 자료실입니다. 책을 옮기며 대조하고 확인한 판본 대조 보고서, 정오표, 번역 노트, 참고 자료를 웹에서 보거나 파일로 내려받을 수 있습니다.">
+<meta name="theme-color" content="#182a3d">
+<!-- GitHub Pages 는 응답 헤더에 CSP 를 붙일 수 없어, 문서 안 meta 로 지정합니다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reforming">
+<meta property="og:title" content="자료실 — Reforming">
+<meta property="og:description" content="판본 대조 보고서, 정오표, 번역 노트, 참고 자료를 모은 Reforming 자료실입니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>/* resources.css가 도착하기 전 원본 853×144 PNG가 크게 깜빡이지 않게 */
+.brand-logo{height:22px;width:auto}</style>
+<link rel="stylesheet" href="../css/style.css?v=20261219a">
+<link rel="stylesheet" href="../css/resources.css?v=20261226a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../assets/logo-black.png" alt="ReFORMING" width="853" height="144" decoding="async">
+      <span class="brand-sub">개혁주의 고전 · 교리문답</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html#direction">출간 방향</a>
+      <a href="../index.html#books">도서</a>
+      <a href="./" aria-current="page">자료실</a>
+      <a href="../index.html#about">출판사 소개</a>
+      <a href="../index.html#notices">소식</a>
+      <a href="../index.html#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="archive-hero" aria-labelledby="archive-title">
+    <div class="wrap">
+      <p class="eyebrow">Archive</p>
+      <h1 id="archive-title">자료실</h1>
+      <p class="hero-lead">책을 옮기며 대조하고 확인한 기록을 모아 둡니다.</p>
+      <p class="section-desc">판본 대조 보고서, 정오표, 번역 노트, 참고 자료를 웹에서 바로 보거나 파일로 내려받으실 수 있습니다. 위의 분류 버튼으로 골라 보세요.</p>
+    </div>
+  </section>
+
+  <section class="archive-list" id="resources" aria-labelledby="resource-list-title">
+    <div class="wrap">
+      <h2 id="resource-list-title" class="visually-hidden">자료 목록</h2>
+
+      <div class="catalog-tools">
+        <div class="chips" id="resource-chips" role="group" aria-label="분류 선택"></div>
+      </div>
+
+      <p class="catalog-status" id="resource-status" role="status" aria-live="polite">자료 목록을 불러오는 중입니다…</p>
+
+      <ul class="res-grid" id="resource-grid"></ul>
+
+      <p class="empty-state" id="resource-empty" hidden>
+        <span id="resource-empty-text">등록된 자료가 아직 없습니다.</span>
+      </p>
+
+      <noscript>
+        <p class="empty-state">자료 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요. 문의는 <a href="../index.html#contact">문의 안내</a>를 참고하세요.</p>
+      </noscript>
+
+      <p class="res-note">자료실의 글은 Reforming이 공개된 판본을 직접 대조해 정리한 것입니다. 인용하실 때는 자료 제목과 Reforming을 밝혀 주세요. 내용에 대한 문의는 <a href="../index.html#contact">문의 안내</a>를 참고하시면 됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="brand-logo" src="../assets/logo-white.png" alt="ReFORMING" width="852" height="144" decoding="async">
+      <p class="footer-line">개혁주의 고전 · 교리문답</p>
+    </div>
+
+    <div class="footer-meta">
+      <p><span>Reforming</span> — 개혁주의 고전과 교리문답을 현대 한국어로 옮기는 1인 출판사</p>
+      <p>문의 <a href="mailto:reformingforb@gmail.com">reformingforb@gmail.com</a></p>
+    </div>
+
+    <div class="footer-legal">
+      <p>© <span id="footer-year">2026</span> <span>Reforming</span>. All rights reserved.</p>
+      <p class="footer-note">번역문과 편집·조판에 대한 권리는 Reforming에 있습니다. 인용은 출처를 밝히면 짧게 하실 수 있고, 그 밖의 이용은 메일로 문의해 주세요.</p>
+      <p class="footer-note">이 홈페이지는 쿠키와 접속 추적 도구를 쓰지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 상세 페이지가 없는 자료의 요약 창 -->
+<dialog class="sheet res-dialog" id="res-dialog" aria-labelledby="res-dialog-title">
+  <div class="sheet-inner">
+    <button class="sheet-close" type="button" data-close aria-label="닫기">×</button>
+    <div id="res-dialog-body"></div>
+  </div>
+</dialog>
+
+<script src="./resources.js?v=20261226a"></script>
+</body>
+</html>

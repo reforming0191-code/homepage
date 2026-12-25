@@ -1,12 +1,13 @@
 # Reforming 출판사 홈페이지
 
 영어 판본을 현대 한국어로 옮긴 개혁주의 교리문답과 청교도 고전을 **소개하는** 정적 웹사이트입니다.
-출판사 소개, 도서 안내(카탈로그·무료 미리보기), 신간 소식, 문의만 담습니다.
-**가격·결제·회원가입·파일 배포 기능은 없습니다.** 책은 출간되면 주요 서점을 통해 만나보시게 됩니다.
+출판사 소개, 도서 안내(카탈로그·무료 미리보기), 자료실, 신간 소식, 문의를 담습니다.
+**가격·결제·회원가입 기능은 없습니다.** 책은 출간되면 주요 서점을 통해 만나보시게 됩니다.
 
 HTML·CSS·자바스크립트만으로 돌아가서 GitHub Pages, Netlify, Cloudflare Pages 어디에나 **무료로**, **HTTPS 주소로** 올릴 수 있습니다.
 
 - **도서 안내**: 분류(전체·교리문답·청교도 고전·출간 예정)와 검색, 책마다 판형(EPUB 또는 PDF)과 상태(출간 예정·번역 중), 책 소개·목차·무료 미리보기
+- **자료실**: 판본 대조 보고서·정오표·번역 노트·참고 자료를 분류별로 보고 웹에서 보거나 내려받기 — 자료 목록은 `resources/index.json` 한 파일에서 고칩니다 (아래 `resources/README.md`)
 - **신간 소식 · 공지**
 - **문의**: `reformingforb@gmail.com` — 메일 쓰기, 주소 복사, 저작권·인용 안내
 - 추적 도구·쿠키·광고·외부 글꼴·외부 스크립트: **하나도 없음**
@@ -26,6 +27,12 @@ assets/favicon.svg        탭에 보이는 작은 아이콘
 assets/logo-black.png     ★ 공식 로고(검정) — 밝은 배경. 헤더에 쓰입니다 (높이 22px, 모바일 18px)
 assets/logo-white.png     ★ 공식 로고(흰색) — 어두운 배경. 푸터에 쓰입니다 (높이 22px)
 assets/logo-gray.png      공식 로고(회색) — 보조용(지금은 쓰지 않음)
+css/resources.css         자료실 전용 스타일 (자료 카드·상세 페이지)
+resources/index.html      자료실 목록 페이지
+resources/index.json      ★ 자료실 목록 내용 — 자료 추가·편집은 이 파일에서
+resources/resources.js    자료실 목록·분류 필터 동작
+resources/files/          자료실 내려받기 파일
+resources/README.md       자료실에 새 자료 올리는 방법 (3단계)
 .nojekyll                 GitHub Pages 가 폴더를 그대로 올리도록 하는 빈 파일
 README.md                 이 파일
 ```
@@ -122,7 +129,15 @@ notices: [
 ```
 `date` 는 `YYYY-MM-DD` 형식입니다. 최근 날짜가 위에 옵니다.
 
-### 3-4. 분류 버튼
+### 3-4. 자료실에 새 자료 올리기
+
+1. `resources/files/` 에 파일을 올립니다.
+2. `resources/index.json` 의 `items` 배열에 항목을 하나 더합니다.
+3. 저장(Commit)하면 1~2분 뒤 자료실에 나타납니다.
+
+자세한 항목 예시는 `resources/README.md` 를 보세요.
+
+### 3-5. 분류 버튼
 
 `filters` 배열에서 이름을 바꾸거나 줄일 수 있습니다. `id` 는 `all`, `upcoming`, 또는 책의 `category` 값과 맞춰야 합니다.
 

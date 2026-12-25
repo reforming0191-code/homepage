@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-26",
+  "categories": [
+    { "id": "all", "label": "전체" },
+    { "id": "editions", "label": "판본 대조" },
+    { "id": "errata", "label": "정오표" },
+    { "id": "translation-notes", "label": "번역 노트" },
+    { "id": "references", "label": "참고 자료" }
+  ],
+  "items": [
+    {
+      "id": "sibbes-description-1639-vs-1862",
+      "category": "editions",
+      "title": "『그리스도에 대한 묘사』 1639년 초판본 · 1862년 그로사트 전집 대조 요약",
+      "issued": "2026-12-26",
+      "updated": "2026-12-26",
+      "summary": "1639년 런던 초판본과 1862년 그로사트 전집본을 토큰 단위로 전수 정렬했습니다. 차이 블록 835개 가운데 583개(70%)는 철자 현대화이며, 그리스어 원어 2곳 복원, 성경 참조 정정 3곳과 새 참조 55곳, 뜻이 갈리는 대표 3건을 정리했습니다.",
+      "detail": "sibbes-description-1639-vs-1862.html",
+      "files": [
+        {
+          "label": "대조 요약 내려받기",
+          "type": "MD",
+          "href": "files/sibbes-description-1639-vs-1862-summary.md",
+          "size": "7.5 KB"
+        }
+      ]
+    }
+  ]
+}
