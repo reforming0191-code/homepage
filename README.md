@@ -1,12 +1,12 @@
 # Reforming 출판사 홈페이지
 
-영어 판본을 현대 한국어로 옮긴 개혁주의 교리문답과 청교도 고전을 **소개하는** 정적 웹사이트입니다.
+영어 판본을 현대 한국어로 옮긴 개혁주의 요리문답과 청교도 고전을 **소개하는** 정적 웹사이트입니다.
 출판사 소개, 도서 안내(카탈로그·무료 미리보기), 자료실, 신간 소식, 문의를 담습니다.
 **가격·결제·회원가입 기능은 없습니다.** 책은 출간되면 주요 서점을 통해 만나보시게 됩니다.
 
 HTML·CSS·자바스크립트만으로 돌아가서 GitHub Pages, Netlify, Cloudflare Pages 어디에나 **무료로**, **HTTPS 주소로** 올릴 수 있습니다.
 
-- **도서 안내**: 분류(전체·교리문답·청교도 고전·출간 예정)와 검색, 책마다 판형(EPUB 또는 PDF)과 상태(출간 예정·번역 중), 책 소개·목차·무료 미리보기
+- **도서 안내**: 분류(전체·요리문답·청교도 고전·출간 예정)와 검색, 책마다 판형(EPUB 또는 PDF)과 상태(출간 예정·번역 중), 책 소개·목차·무료 미리보기
 - **자료실**: 판본 대조 보고서·정오표·번역 노트·참고 자료를 분류별로 보고 웹에서 보거나 내려받기 — 자료 목록은 `resources/index.json` 한 파일에서 고칩니다 (아래 `resources/README.md`)
 - **신간 소식 · 공지**
 - **문의**: `reformingforb@gmail.com` — 메일 쓰기, 주소 복사, 저작권·인용 안내
@@ -73,7 +73,7 @@ README.md                 이 파일
 ```js
 site: {
   name: "Reforming",
-  taglineShort: "개혁주의 고전 · 교리문답",
+  taglineShort: "개혁주의 고전 · 요리문답",
   philosophy: "저작권이 만료된 …",          // 히어로의 소개 문장
   statusNote: "설립 준비 중 — …",           // 히어로 아래 작은 문장
   email: "reformingforb@gmail.com",        // 문의·오탈자 제보가 모두 이 주소로 옵니다
@@ -97,7 +97,7 @@ site: {
   originalTitle: "The Shorter Catechism",
   year: "1647",
   originalLang: "영어",
-  category: "catechism",                 // catechism(교리문답) / puritan(청교도 고전)
+  category: "catechism",                 // catechism(요리문답) / puritan(청교도 고전)
   status: "upcoming",                    // upcoming(출간 예정) / editing(교정·편집 중) / translating(번역 중)
   formats: ["EPUB"],                     // 책마다 "EPUB" 또는 "PDF" 하나만 (둘 다 넣지 않습니다)
   pages: "약 320쪽",

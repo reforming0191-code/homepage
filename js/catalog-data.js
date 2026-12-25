@@ -21,8 +21,8 @@ window.SITE_DATA = {
   /* ---------- 1. 출판사 기본 정보 ---------- */
   site: {
     name: "Reforming",
-    taglineShort: "개혁주의 고전 · 교리문답",
-    philosophy: "저작권이 만료된 개혁주의 교리문답과 청교도 고전을, 영어 판본에서 현대 한국어로 옮깁니다.",
+    taglineShort: "개혁주의 고전 · 요리문답",
+    philosophy: "저작권이 만료된 개혁주의 요리문답과 청교도 고전을, 영어 판본에서 현대 한국어로 옮깁니다.",
     statusNote: "설립 준비 중",
     email: "reformingforb@gmail.com",
     demoBanner: true                      // 위쪽 안내 띠를 감추려면 false 로 바꾸세요.
@@ -31,14 +31,14 @@ window.SITE_DATA = {
   /* ---------- 2. 분류 버튼 ---------- */
   filters: [
     { id: "all",       label: "전체" },
-    { id: "catechism", label: "교리문답" },
+    { id: "catechism", label: "요리문답" },
     { id: "puritan",   label: "청교도 고전" },
     { id: "upcoming",  label: "출간 예정" }
   ],
 
   /* ---------- 3. 책 목록 ---------- */
   /* status  : "upcoming"(출간 예정) | "editing"(교정·편집 중) | "translating"(번역 중)
-     category: "catechism"(교리문답) | "puritan"(청교도 고전)
+     category: "catechism"(요리문답) | "puritan"(청교도 고전)
      formats : 책마다 "EPUB" 또는 "PDF" 하나 (둘 다 넣지 않습니다)
      theme   : "navy" | "forest" | "burgundy" | "ink" | "slate"
      coverImage : 표지 이미지 경로(예: "./assets/covers/파일명.jpg"). 넣으면 CSS 표지 대신 이 그림을 보여 줍니다.
@@ -102,8 +102,8 @@ window.SITE_DATA = {
       theme: "navy",
       pattern: "frame",
       coverImage: "./assets/covers/heidelberg-1572-en.jpg?v=20261226e",
-      summary: "1563년 교리문답을 영어로 옮긴 첫 판을 현대 한국어로 옮깁니다.",
-      description: "1563년 하이델베르크에서 나온 교리문답은 1572년 런던에서 윌리엄 터너의 손으로 처음 영어가 되었습니다. 이 판은 그 영어 초판본을 저본으로 삼아 129문 129답을 현대 한국어로 옮깁니다. 성경 본문은 개역개정을 사용할 예정입니다.",
+      summary: "1563년 요리문답을 영어로 옮긴 첫 판을 현대 한국어로 옮깁니다.",
+      description: "1563년 하이델베르크에서 나온 요리문답은 1572년 런던에서 윌리엄 터너의 손으로 처음 영어가 되었습니다. 이 판은 그 영어 초판본을 저본으로 삼아 129문 129답을 현대 한국어로 옮깁니다. 성경 본문은 개역개정을 사용할 예정입니다.",
       toc: [
         "옮긴이의 말",
         "제1부 인간의 비참 (1~11문)",
