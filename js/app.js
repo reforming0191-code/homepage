@@ -360,7 +360,7 @@
     specRow(specs, book.sourceLabel || "저본", [book.year, book.originalLang].filter(Boolean).join(" · "));
     specRow(specs, "판형", (book.formats || []).join(" / "));
     specRow(specs, "분량", book.pages);
-    specRow(specs, "옮긴이", SITE.name || "Reforming");
+    specRow(specs, "옮긴이", book.translator || "이수정");
     main.appendChild(specs);
 
     main.appendChild(buildPublishBox(book));
