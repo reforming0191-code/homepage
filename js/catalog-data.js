@@ -101,7 +101,6 @@ window.SITE_DATA = {
       pages: "약 120쪽",
       theme: "navy",
       pattern: "frame",
-      coverImage: "./assets/covers/heidelberg-1572-en.jpg",
       summary: "1563년 교리문답을 영어로 옮긴 첫 판을 현대 한국어로 옮깁니다.",
       description: "1563년 하이델베르크에서 나온 교리문답은 1572년 런던에서 윌리엄 터너의 손으로 처음 영어가 되었습니다. 이 판은 그 영어 초판본을 저본으로 삼아 129문 129답을 현대 한국어로 옮깁니다. 성경 본문은 개역개정을 사용할 예정입니다.",
       toc: [
