@@ -158,12 +158,25 @@
 
   function buildCover(book, size) {
     var cover = el("div", "cover cover-" + (size || "sm"));
-    cover.classList.add("theme-" + (book.theme || "navy"));
-    cover.classList.add("pattern-" + (book.pattern || "frame"));
 
-    cover.appendChild(el("span", "cover-brand", "REFORMING"));
-    cover.appendChild(el("span", "cover-title", book.title));
-    cover.appendChild(el("span", "cover-foot", book.year || ""));
+    if (typeof book.coverImage === "string" && book.coverImage) {
+      /* 표지 이미지가 있는 책: 그림을 그대로 보여 주고 CSS 글자·무늬는 넣지 않습니다. */
+      cover.classList.add("cover-image");
+      var img = document.createElement("img");
+      img.className = "cover-img";
+      img.src = book.coverImage;
+      img.alt = book.title + " 표지";
+      img.loading = "lazy";
+      img.decoding = "async";
+      cover.appendChild(img);
+    } else {
+      cover.classList.add("theme-" + (book.theme || "navy"));
+      cover.classList.add("pattern-" + (book.pattern || "frame"));
+
+      cover.appendChild(el("span", "cover-brand", "REFORMING"));
+      cover.appendChild(el("span", "cover-title", book.title));
+      cover.appendChild(el("span", "cover-foot", book.year || ""));
+    }
 
     if (size === "sm" && hasPreview(book)) {
       cover.appendChild(el("span", "cover-badge", "미리보기"));

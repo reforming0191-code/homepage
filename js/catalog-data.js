@@ -41,6 +41,7 @@ window.SITE_DATA = {
      category: "catechism"(교리문답) | "puritan"(청교도 고전)
      formats : 책마다 "EPUB" 또는 "PDF" 하나 (둘 다 넣지 않습니다)
      theme   : "navy" | "forest" | "burgundy" | "ink" | "slate"
+     coverImage : 표지 이미지 경로(예: "./assets/covers/파일명.jpg"). 넣으면 CSS 표지 대신 이 그림을 보여 줍니다.
      stores  : 서점 링크가 생기면 주소를 넣으세요. 비워 두면 서점 안내 문장이 나옵니다.
      previewReady : true 이면 [무료 미리보기] 배지·단추가 뜽니다.
                     sample 에 본문 샘플 번역을 실제로 넣은 뒤에 true 로 바꾸세요.
@@ -61,6 +62,7 @@ window.SITE_DATA = {
       pages: "약 100쪽",
       theme: "burgundy",
       pattern: "arch",
+      coverImage: "./assets/covers/sibbes-description-of-christ.jpg",
       summary: "마태복음 12:18로 그리스도를 그린 세 편의 설교. 『상한 갈대』의 첫머리가 되는 글입니다.",
       description: "리차드 십스가 마태복음 12:18을 따라 그리스도를 그린 세 편의 설교입니다. 첫 설교는 그리스도께서 하나님의 종이요 택하신 자요 사랑하는 아들로서 하나님께 가까이 계신 분임을 보여 주고, 둘째 설교는 성령으로 기름 부음을 받으신 그리스도의 부르심과 자격(선지자·제사장·왕의 세 직분)을 풀어 주며, 셋째 설교는 이방인에게 판단을 보이시고 조용하고 온유하게 그 부르심을 이루시는 그리스도를 그립니다. 1639년 런던에서 『신적 빛의 광선』(Beams of Divine Light)에 실려 처음 인쇄되었고, 뒤에 이어지는 『상한 갈대』의 첫머리 설교가 됩니다. 저본은 1862~1864년 그로사트 편집 『리차드 십스 전집』 제1권 제2편이며, 1639년 초판본으로 보조 대조합니다. 영어 판본의 문장을 현대 한국어로 옮깁니다. 성경 본문은 개역한글(1961)을 그대로 인용하고, 어려운 구절은 각주로 직접 풀어 씁니다. 『리차드 십스 전집』을 순차적으로 번역해 출간할 예정입니다.",
       toc: [
@@ -99,6 +101,7 @@ window.SITE_DATA = {
       pages: "약 120쪽",
       theme: "navy",
       pattern: "frame",
+      coverImage: "./assets/covers/heidelberg-1572-en.jpg",
       summary: "1563년 교리문답을 영어로 옮긴 첫 판을 현대 한국어로 옮깁니다.",
       description: "1563년 하이델베르크에서 나온 교리문답은 1572년 런던에서 윌리엄 터너의 손으로 처음 영어가 되었습니다. 이 판은 그 영어 초판본을 저본으로 삼아 129문 129답을 현대 한국어로 옮깁니다. 성경 본문은 개역개정을 사용할 예정입니다.",
       toc: [
