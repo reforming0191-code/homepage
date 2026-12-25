@@ -421,6 +421,7 @@ h1, h2, h3, h4 {
 }
 .direction-card h3 { font-size: 1.12rem; margin-bottom: .7rem; }
 .direction-card p { color: var(--ink-soft); font-size: .92rem; line-height: 1.78; margin: 0; }
+.direction-card p + p { margin-top: 1.05rem; }
 
 /* ---------- 도서 목록 ---------- */
 .catalog {
