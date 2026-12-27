@@ -31,33 +31,6 @@
 .teaser-copy p:last-child { color: var(--ink-soft); font-size: .93rem; line-height: 1.8; max-width: 40rem; margin: 0; }
 .teaser-actions { display: flex; flex-wrap: wrap; gap: .5rem; flex: 0 0 auto; }
 
-/* ---------- 홈 — 출판사 소개 기본 정보 ---------- */
-.about-facts {
-  margin: 1.6rem 0 0;
-  border-top: 1px solid var(--line);
-}
-.about-facts > div {
-  display: grid;
-  grid-template-columns: 5.2rem minmax(0, 1fr);
-  gap: .5rem .9rem;
-  padding: .7rem 0;
-  border-bottom: 1px solid var(--line-soft);
-}
-.about-facts dt {
-  font-size: .85rem;
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.7;
-}
-.about-facts dd {
-  margin: 0;
-  font-size: .9rem;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  overflow-wrap: anywhere;
-}
-.about-facts dd a { color: var(--navy); }
-
 /* ---------- 자료실 머리말 ---------- */
 .archive-hero {
   padding: clamp(2.2rem, 5vw, 3.8rem) 0 clamp(1.8rem, 4vw, 2.8rem);
