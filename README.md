@@ -43,7 +43,7 @@ README.md                 이 파일
 
 ## 2. 배포 — GitHub Pages
 
-1. 저장소: `https://github.com/reforming0191-code/homepage` (**Public**)
+1. 저장소: `https://github.com/reformingforb/reformingforb.github.io` (**Public**)
 2. 이 폴더의 파일을 저장소 `main` 브랜치에 올립니다.
    ```bash
    cd reforming-website
@@ -52,7 +52,7 @@ README.md                 이 파일
    git push origin main
    ```
 3. 저장소 → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save.
-4. 1~2분 뒤 `https://reforming0191-code.github.io/homepage/` 로 열립니다. **HTTPS는 자동**입니다.
+4. 1~2분 뒤 `https://reformingforb.github.io/` 로 열립니다. **HTTPS는 자동**입니다.
 
 ### Netlify · Cloudflare Pages (비공개 저장소로 두고 싶을 때)
 
@@ -161,7 +161,7 @@ notices: [
 
 - 데스크톱 1280px·모바일 375px 화면에서 콘솔 오류 0건, 가로 넘침 0건
 - 로그인·회원·서재·구매·가격·뷰어·통신판매업 관련 문구가 남아 있지 않음
-- 상대 경로만 사용 (`./`) — 루트 도메인과 `/homepage/` 하위 주소 모두에서 동작
+- 상대 경로만 사용 (`./`) — 사이트 루트(`https://reformingforb.github.io/`)에서 동작
 
 ---
 

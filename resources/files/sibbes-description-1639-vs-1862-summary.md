@@ -3,7 +3,7 @@
 - 분류: 판본 대조
 - 발행: 2026-12-26
 - 펴냄: Reforming
-- 웹에서 보기: https://reforming0191-code.github.io/homepage/resources/sibbes-description-1639-vs-1862.html
+- 웹에서 보기: https://reformingforb.github.io/resources/sibbes-description-1639-vs-1862.html
 
 리차드 십스(Richard Sibbes, 1577-1635)의 『그리스도에 대한 묘사』(A Description of Christ, in Three Sermons)는 1639년 런던에서 『신적 빛의 광선』(Beams of Divine Light)에 실려 처음 인쇄된 세 편의 설교입니다. 이 요약은 1639년 초판본과 1862년 그로사트(Alexander Balloch Grosart, 1827-1899) 편집 『리차드 십스 전집』(The Complete Works of Richard Sibbes, vol. I, Edinburgh: James Nichol, 1862) 제2편 「그리스도에 대한 묘사」를 토큰 단위로 전수 정렬해 대조한 결과를 정리한 것입니다.
 
